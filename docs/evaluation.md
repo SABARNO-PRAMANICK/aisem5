@@ -32,13 +32,14 @@ Overall            100/100 (100.0%)
 Retrieval hit@5     90/90  (100.0%)
 Dropped citations   0
 Truncated answers   0
-Retrieval p50/p95   136 ms / 200 ms
-Generation p50/p95  8.6 s / 12.4 s   (max 29.9 s)
-Answer length p50   2,564 chars
+Refused in-domain   0
+Retrieval p50/p95   138 ms / 203 ms
+Generation p50/p95  6.5 s / 10.2 s   (max 11.6 s)
+Answer length p50   2,593 chars
 ```
 
-Every category at 100%. "Dropped citations: 0" is after fixing the bug in item 7
-below; the pre-fix run reported one answer with two stripped URLs.
+Every category at 100%. These figures are after the fixes in items 7–9 below;
+earlier runs reported one dropped citation and one wrongly-refused question.
 
 ### Automatic-only pass (generation stubbed)
 
@@ -78,6 +79,82 @@ inline and fenced patterns overlapped — the fenced alternative had to come fir
 **Root cause lesson:** a guard against hallucinated sources must not fire on text
 that is deliberately illustrating an unsafe pattern. Deny-lists that ignore markdown
 structure produce confidently wrong edits.
+
+### 8. The evaluation itself was too lenient
+
+**Symptom:** post-run triage of the 100 live answers found that "What is the 1930
+helpline?" was answered with the out-of-scope redirect, yet the question was scored
+as a pass.
+
+**Cause, two layers:**
+
+1. *Product bug.* The scope classifier requires domain vocabulary, and that set had
+   no entry for "helpline", "complaint" or "1930". A terse question about a reporting
+   channel carried no other domain term, so it was refused.
+2. *Evaluation bug.* For questions that should be answered, the harness only checked
+   retrieval. The correct document was retrieved, so the question passed even though
+   the user received a refusal. A refusal and a good answer were indistinguishable to
+   the metric.
+
+**Fix:** added incident-response vocabulary (`helpline`, `hotline`, `grievance`,
+`complaint`, `reporting`, `1930`, `112`, …) and made the harness fail a
+should-be-answered question when `in_scope` is false or `abstained` is true.
+Regression tests assert both directions: terse incident questions are in scope, and
+calculus / gaming-laptop / poem questions are still refused.
+
+**Root cause lesson:** an evaluation that measures retrieval alone cannot detect a
+wrong refusal. If a metric cannot distinguish "answered well" from "declined
+politely", it will report 100% while the product fails. Post-run triage of the
+actual answers — not just the pass column — is what surfaced this.
+
+### 9. Relevance was relative, so every query looked relevant
+
+**Symptom:** tightening the evaluation exposed that "What is the 1930 helpline?" was
+answered with "I can't confirm that from my retrieved sources", even though the
+curated OTP-fraud document contains the number and BM25 ranked it **first**.
+
+**Cause:** two compounding errors in the relevance score.
+
+1. A chunk found by BM25 but not by dense search had `vector_similarity = None`,
+   which the score treated as **0.0**. It therefore ranked below chunks that had a
+   mediocre cosine score but no keyword match at all. Being absent from a top-k list
+   means "not retrieved", not "similarity zero".
+2. The lexical term was `bm25_score / max_bm25_in_this_query`. Because the maximum
+   is taken *within the same query*, the top BM25 hit always scored 1.0 — for every
+   query, relevant or not. That single mistake made "best gaming laptop" score 0.73
+   and sail through the scope gate.
+
+**Fix:** relevance is now an **absolute** signal — `0.6 × dense_similarity + 0.4 ×
+lexical_coverage`, where coverage is the fraction of query terms actually present in
+the chunk. Coverage is comparable across queries, so it can gate scope and evidence.
+BM25 remains a candidate generator and an RRF ranking input, but it no longer
+contributes a relative score to the absolute measure. Chunks missing a dense score
+still rank correctly because exact-term coverage carries them.
+
+Adding absolute scoring immediately regressed three other questions, which the
+strict harness caught in the same run — evidence that the tighter rule was worth
+adding before trusting any of these numbers.
+
+**Root cause lesson:** any score used to make an *absolute* decision (is this in
+scope? is there enough evidence?) must be comparable across queries. Per-query
+normalisation silently guarantees that the best of a bad set looks excellent.
+
+## Recommended triage after any live run
+
+The automatic percentages are a starting point, not a conclusion. Read the answers:
+
+```bash
+python -c "
+import csv, glob
+rows = list(csv.DictReader(open(sorted(glob.glob('reports/eval_*.csv'))[-1])))
+for r in rows:
+    if r['expect']=='answer' and (r['in_scope']=='False' or r['abstained']=='True'):
+        print('REFUSED:', r['id'], r['question'])
+"
+```
+
+That one command would have caught this bug immediately, and it is now the first
+thing to run after a live evaluation.
 
 ## Bugs the evaluation actually found
 

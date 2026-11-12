@@ -68,6 +68,28 @@ def test_empty_query_is_handled():
     assert result.has_evidence is False
 
 
+def test_relevance_is_absolute_not_per_query_normalised():
+    """A keyword-only match must not be scored as if it were maximally relevant.
+
+    Regression: relevance used a per-query normalised BM25 term, so the top hit of
+    ANY query scored near 1.0. That made "what is the best gaming laptop" relevant
+    at 0.73 and defeated the scope gate.
+    """
+    off_topic = retrieve("what is the best gaming laptop")
+    on_topic = retrieve("how do I block third-party cookies")
+
+    assert off_topic.top_relevance < 0.65, "off-topic query scored as strong evidence"
+    assert on_topic.top_relevance > 0.75, "on-topic query scored too low"
+
+
+def test_exact_term_match_ranks_first_for_short_query():
+    """Regression: a BM25-only match was dropped because it had no dense score."""
+    result = retrieve("What is the 1930 helpline?")
+    assert result.chunks, "no chunks returned"
+    assert result.chunks[0].document_id == "curated-phishing-and-otp-fraud"
+    assert "1930" in result.chunks[0].text
+
+
 def test_evidence_block_contains_numbered_citations():
     result = retrieve("phishing email warning signs", final_k=2)
     block = result.evidence_block()

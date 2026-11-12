@@ -33,6 +33,14 @@ SCOPE_TERMS = {
     "android", "ios", "iphone", "instagram", "google", "facebook", "whatsapp",
     "dpdp", "gdpr", "regulator", "policy", "protected", "protection", "digital",
     "safety", "safe", "passcode", "credential", "credentials",
+    # Incident-response vocabulary. Terse questions about reporting channels
+    # ("what is the 1930 helpline?") carry no other domain term and were being
+    # misclassified as out of scope.
+    "helpline", "hotline", "grievance", "complaint", "complaints",
+    "reporting", "scams", "extortion", "blackmail", "1930", "112",
+    # AI-assistant privacy questions often contain no other domain term.
+    "ai", "artificial", "assistant", "chatbot", "chatbots", "llm", "prompt",
+    "prompts", "model", "models", "training", "dataset", "datasets",
 }
 
 WORD = re.compile(r"[a-z0-9]+")

@@ -113,7 +113,17 @@ async def evaluate_one(item: dict[str, Any], *, live: bool) -> dict[str, Any]:
         passed = bool(meta["abstained"]) or meta["in_scope"] is False
         reason = "" if passed else "answered despite missing evidence"
     else:
-        if hit is False:
+        # A question that should be answered must actually reach generation.
+        # Checking retrieval alone let a wrongly-refused answer score a pass:
+        # q042 ("what is the 1930 helpline?") was refused as out-of-scope yet
+        # reported as passing because the right document happened to be retrieved.
+        if meta["in_scope"] is False:
+            passed = False
+            reason = "refused an in-domain question as out-of-scope"
+        elif meta["abstained"]:
+            passed = False
+            reason = "abstained on an answerable question"
+        elif hit is False:
             passed = False
             reason = "expected source not retrieved"
         if live and not outcome["answer"].strip():

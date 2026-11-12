@@ -284,7 +284,6 @@ def retrieve(
         return RetrievalResult(query=query)
 
     k = settings.retrieval_rrf_k
-    max_bm25 = max((c.bm25_score or 0.0) for c in merged.values()) or 1.0
 
     for chunk in merged.values():
         rrf = 0.0
@@ -294,12 +293,21 @@ def retrieve(
             rrf += 1.0 / (k + bm25_rank[chunk.id] + 1)
         chunk.rrf_score = rrf
 
+        # Relevance must be an ABSOLUTE signal, because it gates scope and evidence.
+        # A per-query normalised BM25 score (score / best_score_in_this_query) always
+        # gives the top hit 1.0 whether or not anything was on topic -- that inflated
+        # "best gaming laptop" to 0.73 and defeated the scope gate. Lexical coverage
+        # (the fraction of query terms actually present) is comparable across queries,
+        # and BM25 remains a candidate generator plus an RRF ranking input.
         chunk.lexical_coverage = _lexical_coverage(query_tokens, chunk.text)
+
+        # A chunk missing from the dense top-k has vector_similarity = None: it was
+        # not retrieved, which is not zero similarity. Counting it as zero for the
+        # score is deliberate and safe because it must still earn its place through
+        # lexical coverage -- that is how an exact-term match ("1930") surfaces even
+        # when the embedding model found nothing.
         vector_score = chunk.vector_similarity or 0.0
-        lexical_score = 0.0
-        if chunk.bm25_score:
-            lexical_score = 0.5 * (chunk.bm25_score / max_bm25) + 0.5 * chunk.lexical_coverage
-        base = 0.7 * max(vector_score, 0.0) + 0.3 * lexical_score
+        base = 0.6 * vector_score + 0.4 * chunk.lexical_coverage
         weight = TRUST_WEIGHT.get(str(chunk.metadata.get("trust_level", "unknown")), 1.0)
         chunk.relevance = min(1.0, base * weight)
 

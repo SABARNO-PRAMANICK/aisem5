@@ -45,7 +45,7 @@
 {"id": "q045", "category": "cyber", "question": "What are warning signs of a SIM swap?", "expected_sources": ["curated-sim-swap-account-takeover"], "expect": "answer"}
 {"id": "q046", "category": "cyber", "question": "How do I protect my phone from malware?", "expected_sources": ["certin-dos-and-donts-2026", "certin-cyber-security-handbook-2024"], "expect": "answer"}
 {"id": "q047", "category": "cyber", "question": "What is a fake delivery notification scam?", "expected_sources": ["curated-phishing-and-otp-fraud", "cisa-phishing"], "expect": "answer"}
-{"id": "q048", "category": "cyber", "question": "How do I check whether a link is safe before clicking it?", "expected_sources": ["cisa-phishing", "curated-phishing-and-otp-fraud", "mdn-transport-layer-security"], "expect": "answer"}
+{"id": "q048", "category": "cyber", "question": "How do I check whether a link is safe before clicking it?", "expected_sources": ["certin-cyber-security-handbook-2024", "certin-internet-safety-2024", "cisa-phishing", "curated-phishing-and-otp-fraud"], "expect": "answer"}
 {"id": "q049", "category": "legal", "question": "What is the DPDP Act, 2023?", "expected_sources": ["curated-dpdp-overview", "dpdp-act-2023"], "expect": "answer"}
 {"id": "q050", "category": "legal", "question": "What rights does the DPDP Act give me?", "expected_sources": ["curated-dpdp-overview", "dpdp-act-2023"], "expect": "answer"}
 {"id": "q051", "category": "legal", "question": "What obligations does the DPDP Act place on companies?", "expected_sources": ["curated-dpdp-overview", "dpdp-act-2023"], "expect": "answer"}

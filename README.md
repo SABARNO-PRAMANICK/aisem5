@@ -143,8 +143,9 @@ Overall            100/100 (100.0%)
 Retrieval hit@5     90/90  (100.0%)
 Dropped citations   0
 Truncated answers   0
-Retrieval p50/p95   136 ms / 200 ms
-Generation p50/p95  8.6 s / 12.4 s
+Refused in-domain   0
+Retrieval p50/p95   138 ms / 203 ms
+Generation p50/p95  6.5 s / 10.2 s
 ```
 
 `make eval` without `--live` computes the same retrieval, scope, abstention and

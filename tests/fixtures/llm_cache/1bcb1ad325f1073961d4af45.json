@@ -1,29 +1,17 @@
 {
   "question": "What should I do if I accidentally shared an OTP with someone?",
-  "text": "**Direct answer:** Stop the interaction immediately, then treat the account behind that OTP as potentially compromised — contact your bank or provider through an official channel, change the password from a different trusted device, revoke active sessions, and reset your multi-factor authentication [2].\n\n**Why this matters.** A one-time password is proof that someone holds the second factor for your account. Anyone who has it at the right moment can complete a login or authorise a transaction [1]. So sharing an OTP isn't a minor slip — it can hand someone a live login. Note also that OTP-based authentication is, by design, not phishing-resistant [5], which is exactly why an attacker asking you to read out a code is such a common approach. Legitimate banks and services do not ask you to read out an OTP, and they do not ask you to install a screen-sharing app to \"verify\" you; treat every request for an OTP as hostile until proven otherwise [1].\n\n**Recommended steps (first ten minutes):**\n\n1. **Stop the interaction.** Do not share more codes or information [2].\n2. **If a financial account is involved,** contact your bank using the number on your card or in the official app, and ask them to block or freeze the relevant transactions. In India, the national cybercrime helpline is 1930 and the reporting portal is cybercrime.gov.in [2].\n3. **Change the password** of the affected account from a different, trusted device. If you reused that password anywhere else, change it everywhere [2].\n4. **Revoke active sessions** and sign out of all devices for that account [2].\n5. **Enable or reset multi-factor authentication** — prefer an authenticator app or a passkey over SMS [2].\n6. **Check for changes attackers commonly make:** new forwarding rules, recovery addresses, linked devices, and payment methods [2].\n7. **Warn your contacts** if messages were sent from your account [2].\n8. **Report the message** to the platform and, for fraud, to the official cybercrime channel [2].\n\n**Limitations.**\n\n- The steps above are general guidance for the \"first ten minutes.\" Which account or service is involved changes the exact menus and the order of priority — banks, email providers, and social platforms differ in where session revocation and recovery-address settings live.\n- The specific helpline and portal in step 2 are India-specific [2]; other countries have their own national fraud and cybercrime reporting channels, which this evidence does not cover.\n- The evidence does not say how long a given OTP stays valid for any particular service; NIST notes only that time-based OTPs must have a defined lifetime set by the verifier [3]. So don't assume a code has \"expired by now\" — act as though it may still be usable.\n- Multi-factor OTP schemes are required to accept a given OTP only once to resist replay, and verifiers may warn about duplicate use [3] — but you should not rely on a provider noticing and warning you in time.\n- This is general information, not legal or financial advice; for money already moved, your bank and the official reporting channel are the authorities.",
+  "text": "**Act immediately: stop the interaction, contact your bank to block or freeze the affected transactions, then secure the account itself — change the password from a different trusted device, sign out of all sessions, and reset your multi-factor authentication [1].**\n\n**Why it matters**\n\nAn OTP is proof that someone holds the second factor for your account, so anyone who has it at the right moment can complete a login or authorise a transaction [2]. In the typical fraud pattern, the caller pretends to be from a bank or agency and asks you to share the OTP \"for depositing the amount\" — once it is shared, money is deducted from the account [3]. Treat every request for an OTP as hostile until proven otherwise; legitimate banks and services do not ask you to read out an OTP or to install a screen-sharing app to \"verify\" you [2].\n\n**Recommended steps (first ten minutes)**\n\n1. Stop the interaction. Do not share any more codes or information [1].\n2. If a financial account is involved, call your bank using the number on your card or in the official app and ask them to block or freeze the relevant transactions [1]. You can also block the card or freeze the account to prevent financial loss [3].\n3. Change the password of the affected account from a different, trusted device. If you reused that password, change it everywhere [1].\n4. Revoke active sessions and sign out of all devices for that account [1].\n5. Enable or reset multi-factor authentication, preferring an authenticator app or a passkey over SMS [1].\n6. Check for new forwarding rules, recovery addresses, linked devices, and payment methods — attackers often add these [1].\n7. Warn your contacts if messages were sent from your account [1].\n8. Report the message to the platform and, for fraud, to the official cybercrime channel [1].\n\n**Limitations and jurisdiction notes**\n\n- The helpline number **1930** and the portal **cybercrime.gov.in** are India-specific [1][3]. If you are elsewhere, use your local bank fraud line and national cybercrime reporting channel instead — the evidence here does not cover other countries' reporting routes.\n- The evidence does not specify platform-by-platform steps (Android, iOS, individual apps), so the exact menu names for revoking sessions or resetting MFA will differ between services.\n- If credentials were also exposed — not just the OTP — the priority order is to contain the account first, then assess what was exposed, then decide on notification [5].\n- This is general information, not legal or financial advice. If money has already moved, contact your bank and the official reporting channel directly.\n\nIf you tell me which account type was affected (bank/UPI, email, social media) and your country, I can narrow the steps.",
   "model": "deepseek/deepseek-v4.1-flash",
   "usage": {
-    "completion_tokens": 807,
-    "prompt_tokens": 1958,
-    "total_tokens": 2765,
+    "completion_tokens": 674,
+    "prompt_tokens": 2064,
+    "total_tokens": 2738,
     "completion_tokens_details": {
-      "accepted_prediction_tokens": 0,
-      "audio_tokens": 0,
-      "reasoning_tokens": 143,
-      "rejected_prediction_tokens": 0,
-      "text_tokens": 0,
-      "image_tokens": 0,
-      "video_tokens": 0
+      "reasoning_tokens": 88,
+      "text_tokens": 586
     },
     "prompt_tokens_details": {
-      "audio_tokens": 0,
-      "cache_write_tokens": 0,
-      "cached_tokens": 0,
-      "image_tokens": 0,
-      "text_tokens": 0,
-      "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 0,
-      "video_tokens": 0
+      "cached_tokens": 512
     }
   }
 }

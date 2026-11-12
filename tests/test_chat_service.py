@@ -37,6 +37,34 @@ def test_out_of_scope_question_gets_the_redirect():
     assert prepared.early_reply == OUT_OF_SCOPE_REPLY
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is the 1930 helpline?",
+        "How do I report a cybercrime?",
+        "Where do I file a complaint about a data breach?",
+    ],
+)
+def test_terse_incident_questions_are_in_scope(question):
+    """Regression: these carry no general privacy vocabulary and were being refused."""
+    assert chat_service.looks_in_scope(question) is True
+    prepared = chat_service.prepare(None, question)
+    assert prepared.early_reply is None
+    assert prepared.messages
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "solve this calculus problem for me",
+        "what is the best gaming laptop",
+        "write me a poem about the ocean",
+    ],
+)
+def test_unrelated_questions_are_still_refused(question):
+    assert not chat_service.looks_in_scope(question)
+
+
 def test_followup_question_includes_history():
     first = chat_service.prepare(None, "can Instagram track my location with permission off")
     session_id = first.session.id

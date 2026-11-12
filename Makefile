@@ -26,6 +26,7 @@ help:
 	@echo "  make test         unit tests"
 	@echo "  make eval         run the evaluation set (no credits)"
 	@echo "  make eval-live    evaluate with real generation"
+	@echo "  make review       apply answer scores to the latest eval CSV"
 	@echo "  make record       record answers for offline cache mode"
 	@echo "  make smoke        end-to-end check"
 	@echo "  make backup       snapshot the vector store and manifests"
@@ -88,6 +89,10 @@ eval:
 
 eval-live:
 	$(PY) scripts/run_eval.py --live
+
+review:
+	@test -f reports/review_scores.json || (echo "Create reports/review_scores.json first (see scripts/apply_review.py)"; exit 1)
+	$(PY) scripts/apply_review.py --scores reports/review_scores.json
 
 record:
 	$(PY) scripts/record_fixtures.py

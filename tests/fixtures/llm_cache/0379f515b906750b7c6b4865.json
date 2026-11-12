@@ -1,15 +1,15 @@
 {
   "question": "Can an app see my contacts if I deny the contacts permission?",
-  "text": "**Direct answer:** No — denying the contacts permission stops an app from reading your address book directly, but it can still learn things about your contacts indirectly, for example when other people grant access and share their address books [1].\n\n**Why it matters:** A permission is a technical gate to a specific data type, not a complete description of what an app knows or does [2]. So \"deny\" is a meaningful protection, but it is not a guarantee of invisibility.\n\n**What denying actually does**\n- On iPhone, contacts access is a category you control per app: go to **Settings > Privacy & Security**, tap a category such as Contacts, and turn access on or off for any app in the list [3][4]. After you grant or deny access, you can change it later [3].\n- Apps must request access the first time, and you can review and reverse any decision afterwards [3].\n\n**What it does not do**\n1. **Indirect contact discovery.** If other people grant contacts access and share their address books, an app may still learn about you and your connections through them [1].\n2. **Inference from what you provide.** Operating-system controls reduce what an app obtains directly, but they cannot stop inference from data you voluntarily provide or from network-level information [5].\n3. **Shared devices and accounts.** If a device is shared, or someone else holds and shares your location or data, settings on one account do not protect the other person [5].\n4. **In-app web content.** Permission controls do not stop tracking inside a web page the app displays, since that is governed by the browser engine and cookies [1].\n\n**Recommended steps**\n1. On iOS, open Settings > Privacy & Security > Contacts and switch off access for any app with no clear reason to need it [3].\n2. Treat a mismatched request as a warning sign — a torch app asking for contacts is technically possible but has no obvious need for it [2].\n3. Read the app's privacy policy, since the permission dialog does not describe what happens to the data or how long it is kept [2].\n4. Review permissions periodically rather than only at install time; you can change access at any point [3].\n\n**Limitations:** I've described iOS because that's what the evidence covers in detail; Android's permission screens differ and may group or label categories differently, so check the official Android documentation for your version [5]. The evidence does not quantify how often indirect contact discovery occurs, and it doesn't address every app category — so treat the above as general guidance rather than a technical audit of any particular app.",
+  "text": "**Direct answer:** No — denying the contacts permission stops the app from reading your address book directly, but it does not guarantee the app can't learn anything about your contacts [1][2].\n\n**Why this matters**\n\nA permission only covers the specific data type the operating system guards [2]. So the switch does what it says on your device, but it isn't a wall around information about your contacts in every form:\n\n- **Other people's address books:** an app may still learn about your contacts if other users grant access and share their address books — your entry in their phone can reveal your number, and connections between you can be inferred [2].\n- **In-app activity:** what you do inside the app (who you message, invite, or search for) is observed by the app itself, not gated by the contacts permission [2].\n- **Web content inside apps:** permission controls do not stop tracking that happens inside a web page the app displays, because that is governed by the browser engine and cookies [2].\n\n**Recommended steps**\n\n1. Check what you've actually granted, per app, rather than assuming. On iPhone: go to Settings > Privacy & Security, tap an information category such as Contacts, and turn access on or off for any app in the list [3].\n2. Review permissions every few months and revoke anything you don't recognise or need [1].\n3. Where an app offers partial access, prefer it — for photos, selected-photo access is safer than full-library access, and the same \"minimum necessary\" logic applies to other categories [1].\n4. On iOS, use the App Privacy Report to see which apps accessed sensitive resources and which domains they contacted; on Android, use the Privacy Dashboard to review permission use by category and revoke in one place [1].\n\n**Limitations**\n\n- On iOS, the exact menu labels and categories vary by iOS version, so the path above may look slightly different on your device [3][4].\n- The evidence I have covers iOS review steps and general permission principles; it does not give Android menu-level instructions, so I can't walk through those screens from these sources.\n- None of this prevents inference from IP address, language, region, or in-app behaviour — only the direct read of your address book [2].\n\nIf you tell me your device (iPhone or Android) and what the app is, I can point to the most relevant permission category to check.",
   "model": "deepseek/deepseek-v4.1-flash",
   "usage": {
-    "completion_tokens": 654,
-    "prompt_tokens": 1430,
-    "total_tokens": 2084,
+    "completion_tokens": 582,
+    "prompt_tokens": 1999,
+    "total_tokens": 2581,
     "completion_tokens_details": {
       "accepted_prediction_tokens": 0,
       "audio_tokens": 0,
-      "reasoning_tokens": 116,
+      "reasoning_tokens": 84,
       "rejected_prediction_tokens": 0,
       "text_tokens": 0,
       "image_tokens": 0,
@@ -18,7 +18,7 @@
     "prompt_tokens_details": {
       "audio_tokens": 0,
       "cache_write_tokens": 0,
-      "cached_tokens": 0,
+      "cached_tokens": 1920,
       "image_tokens": 0,
       "text_tokens": 0,
       "cache_creation_input_tokens": 0,

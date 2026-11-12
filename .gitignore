@@ -28,6 +28,7 @@ backups/
 reports/*.csv
 reports/*.json
 reports/feedback.jsonl
+!reports/review_scores.json
 
 # OS
 .DS_Store

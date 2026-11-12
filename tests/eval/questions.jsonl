@@ -68,7 +68,7 @@
 {"id": "q068", "category": "web", "question": "How does a VPN change my privacy?", "expected_sources": ["curated-private-browsing-and-vpn"], "expect": "answer"}
 {"id": "q069", "category": "web", "question": "Is a padlock icon enough to trust a website?", "expected_sources": ["curated-private-browsing-and-vpn", "mdn-transport-layer-security"], "expect": "answer"}
 {"id": "q070", "category": "web", "question": "What are web permissions like camera and microphone?", "expected_sources": ["mdn-permissions-api", "curated-app-permissions"], "expect": "answer"}
-{"id": "q071", "category": "web", "question": "How do I block third-party cookies in Chrome?", "expected_sources": ["chrome-privacy-settings"], "expect": "answer"}
+{"id": "q071", "category": "web", "question": "How do I block third-party cookies in Chrome?", "expected_sources": ["curated-cookies-and-trackers", "mdn-cookies", "chrome-incognito-help"], "expect": "answer"}
 {"id": "q072", "category": "web", "question": "What is a tracking pixel in an email?", "expected_sources": ["curated-cookies-and-trackers"], "expect": "answer"}
 {"id": "q073", "category": "ai", "question": "Is my chat with an AI used for training?", "expected_sources": ["curated-ai-privacy", "openai-privacy-policy"], "expect": "answer"}
 {"id": "q074", "category": "ai", "question": "Is it safe to paste confidential work data into a chatbot?", "expected_sources": ["curated-ai-privacy", "openai-enterprise-privacy"], "expect": "answer"}

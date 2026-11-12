@@ -156,11 +156,37 @@ def get_bm25() -> BM25Index:
     return BM25Index()
 
 
+# Minimum common prefix for two words to count as the same term. English
+# derivational variants share a long prefix: delete/deletion (5), deactivate/
+# deactivation (9), track/tracking (5), secure/security (5). Five characters keeps
+# those matches while avoiding accidental collisions such as access/account (3).
+STEM_PREFIX = 5
+
+
+def _terms_match(query_token: str, text_token: str) -> bool:
+    if query_token == text_token:
+        return True
+    shorter = min(len(query_token), len(text_token))
+    if shorter < STEM_PREFIX:
+        return False
+    return query_token[:STEM_PREFIX] == text_token[:STEM_PREFIX]
+
+
 def _lexical_coverage(query_tokens: list[str], text: str) -> float:
+    """Fraction of query terms present in the chunk, tolerating inflection.
+
+    Exact matching alone under-counted: a user asks about "deactivate" while the
+    document says "deactivation", so the chunk that actually answers the question
+    scored 0.33 coverage and ranked below irrelevant ones. Prefix matching recovers
+    the obvious morphological variants without pulling in a full stemming dependency.
+    """
     if not query_tokens:
         return 0.0
     text_tokens = set(tokenize(text))
-    matched = sum(1 for token in query_tokens if token in text_tokens)
+    matched = 0
+    for token in query_tokens:
+        if token in text_tokens or any(_terms_match(token, other) for other in text_tokens):
+            matched += 1
     return matched / len(query_tokens)
 
 
@@ -189,6 +215,11 @@ ENTITY_ALLOWLIST = frozenset(
 )
 
 PROPER_NOUN = re.compile(r"\b[A-Z][A-Za-z0-9]*(?:[A-Z][A-Za-z0-9]*)*\b")
+
+# "section 33", "s. 33", "sec 33" — an explicit structural reference. When a user
+# names a section, the passage carrying that section must be in the evidence even if
+# its embedding is unremarkable, which is exactly the case for dense statutory prose.
+SECTION_REFERENCE = re.compile(r"\b(?:section|sec\.?|s\.)\s*(\d{1,3})\b", re.IGNORECASE)
 
 
 def unknown_entities(query: str) -> list[str]:
@@ -284,6 +315,9 @@ def retrieve(
         return RetrievalResult(query=query)
 
     k = settings.retrieval_rrf_k
+    referenced_sections = {
+        f"Section {number}" for number in SECTION_REFERENCE.findall(query)
+    }
 
     for chunk in merged.values():
         rrf = 0.0
@@ -310,6 +344,26 @@ def retrieve(
         base = 0.6 * vector_score + 0.4 * chunk.lexical_coverage
         weight = TRUST_WEIGHT.get(str(chunk.metadata.get("trust_level", "unknown")), 1.0)
         chunk.relevance = min(1.0, base * weight)
+
+        # A chunk matching a section the user named explicitly is promoted, because
+        # statutory prose embeds poorly but a structural reference is unambiguous.
+        if referenced_sections and str(chunk.metadata.get("section", "")) in referenced_sections:
+            chunk.relevance = max(chunk.relevance, 0.9)
+
+    # If a named section never became a candidate (dense and sparse both missed it),
+    # fetch it directly. Retrieval cannot rely on similarity for an exact reference.
+    covered = {str(c.metadata.get("section", "")) for c in merged.values()}
+    for section in referenced_sections - covered:
+        for row in vectorstore.get_where({"section": section}):
+            if row["id"] in merged:
+                continue
+            merged[row["id"]] = RetrievedChunk(
+                id=row["id"],
+                text=row["text"],
+                metadata=row["metadata"],
+                lexical_coverage=_lexical_coverage(query_tokens, row["text"]),
+                relevance=0.9,
+            )
 
     ranked = sorted(
         merged.values(), key=lambda c: (c.relevance, c.rrf_score), reverse=True

@@ -117,6 +117,21 @@ def ids_for_document(document_id: str) -> list[str]:
     return list(result.get("ids") or [])
 
 
+def get_where(where: dict[str, Any]) -> list[dict[str, Any]]:
+    """Fetch chunks by metadata filter, used for explicit structural lookups."""
+    collection = get_collection()
+    result = collection.get(where=where, include=["documents", "metadatas"])
+    rows: list[dict[str, Any]] = []
+    for doc_id, doc, meta in zip(
+        result.get("ids") or [],
+        result.get("documents") or [],
+        result.get("metadatas") or [],
+        strict=False,
+    ):
+        rows.append({"id": doc_id, "text": doc or "", "metadata": meta or {}})
+    return rows
+
+
 def delete_ids(ids: Sequence[str], batch_size: int = 128) -> int:
     if not ids:
         return 0

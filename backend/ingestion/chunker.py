@@ -68,20 +68,34 @@ def chunk_document(
     overlap_tokens: int = 100,
     min_tokens: int = 8,
 ) -> list[Chunk]:
-    """Group consecutive blocks that share a section/page, then split by tokens."""
-    groups: list[tuple[tuple[str | None, int | None], list[str]]] = []
+    """Group blocks that belong together, then split by tokens.
+
+    Blocks group by section when they have one, and by page otherwise. Statutes need
+    the section key so a section that runs across a page break stays in one chunk;
+    ordinary documents keep the page key so citations stay page-accurate.
+    """
+    groups: list[dict] = []
+
     for block in document.blocks:
-        key = (block.section, block.page)
-        if groups and groups[-1][0] == key:
-            groups[-1][1].append(block.text)
+        key: tuple[str | None, int | None]
+        if block.section:
+            key = (block.section, None)
         else:
-            groups.append((key, [block.text]))
+            key = (None, block.page)
+
+        if groups and groups[-1]["key"] == key:
+            groups[-1]["texts"].append(block.text)
+        else:
+            groups.append({"key": key, "texts": [block.text], "page": block.page})
 
     chunks: list[Chunk] = []
     order = 0
     seen: set[str] = set()
 
-    for (section, page), texts in groups:
+    for group in groups:
+        section, page = group["key"]
+        page = group["page"]
+        texts = group["texts"]
         joined = "\n\n".join(t for t in texts if t.strip())
         if not joined.strip():
             continue

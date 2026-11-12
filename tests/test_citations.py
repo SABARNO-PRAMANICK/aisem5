@@ -57,6 +57,23 @@ def test_url_on_a_verified_host_with_a_different_path_is_kept():
     assert removed == []
 
 
+def test_url_quoted_from_the_evidence_text_is_kept():
+    """A source document often prints the canonical link; quoting it is grounded."""
+    evidence = "Report the fraud at https://www.cybercrime.gov.in and call 1930."
+    answer = "Report it at https://www.cybercrime.gov.in [1]."
+    cleaned, used, report = validate(answer, SOURCES, evidence)
+    assert "https://www.cybercrime.gov.in" in cleaned
+    assert report["dropped_urls"] == []
+
+
+def test_url_not_in_sources_or_evidence_is_still_stripped():
+    evidence = "Report the fraud at https://www.cybercrime.gov.in and call 1930."
+    answer = "See https://evil.example/steal for details [1]."
+    cleaned, used, report = validate(answer, SOURCES, evidence)
+    assert "evil.example" not in cleaned
+    assert report["dropped_urls"] == ["https://evil.example/steal"]
+
+
 def test_validate_keeps_all_sources_so_every_marker_resolves():
     """Numbering must stay stable: [2] has to resolve even if [1] is also cited."""
     cleaned, used, report = validate("Answer citing [1] and [2].", SOURCES)

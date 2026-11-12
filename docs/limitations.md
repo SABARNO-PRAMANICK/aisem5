@@ -45,11 +45,26 @@ Two limitations in fetching:
 
 Hybrid retrieval is strong but not perfect. Known weak cases:
 
+- **Fixed context budget.** Only five chunks are passed to the model. When several
+  relevant passages live in one authoritative document, the cap and the budget can
+  exclude the most precise one. Concretely: the DPDP Act defines "personal data
+  breach" in Section 2, but that definitions chunk ranks seventh for the question,
+  so the answer was a correct practical explanation without the statutory definition
+  (the model said so rather than inventing one). Raising `RETRIEVAL_FINAL_K` fixes
+  this case at the cost of more context per request.
+- **Page-boundary fragmentation in non-statute PDFs.** Statute sections are re-joined
+  across pages; ordinary PDFs still chunk per page, so a sentence spanning a page
+  break can be split.
+- **Gazette formatting.** Marginal notes and running headers are filtered by font
+  size for statutory PDFs. Inline column artifacts can still appear in other
+  two-column government PDFs.
 - Questions that require joining facts across many documents. Retrieval returns
   passages, not a synthesis across the whole corpus.
 - Very short or fragmentary queries ("and on android?") rely on conversation
   context, which is capped at 8 turns plus a summary.
-- Vocabulary mismatch when the user uses different terminology from every document.
+- Vocabulary mismatch when the user uses terminology absent from every document.
+  Prefix matching (`delete`/`deletion`, `deactivate`/`deactivation`) covers common
+  inflections but is not a full stemmer.
 - Local embeddings (`bge-small-en-v1.5`) are English-focused. Mixed-language
   questions, including Hinglish, will retrieve less well than English ones.
 

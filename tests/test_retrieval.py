@@ -90,6 +90,24 @@ def test_exact_term_match_ranks_first_for_short_query():
     assert "1930" in result.chunks[0].text
 
 
+def test_named_section_is_retrieved_even_when_similarity_is_weak():
+    """Statutory prose embeds poorly; an explicit reference must not rely on that."""
+    result = retrieve("What does section 33 of the DPDP Act say?")
+    assert result.chunks, "no chunks returned"
+    assert result.chunks[0].metadata.get("section") == "Section 33"
+    assert "monetary penalty" in result.chunks[0].text.lower()
+
+
+def test_section_reference_works_when_it_would_not_be_a_candidate():
+    result = retrieve("what does section 16 say")
+    sections = [c.metadata.get("section") for c in result.chunks[:3]]
+    assert "Section 16" in sections
+
+
+def test_section_reference_does_not_break_off_topic_gating():
+    assert retrieve("what is the best gaming laptop").top_relevance < 0.65
+
+
 def test_evidence_block_contains_numbered_citations():
     result = retrieve("phishing email warning signs", final_k=2)
     block = result.evidence_block()

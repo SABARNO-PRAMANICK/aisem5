@@ -50,9 +50,27 @@ comparable, which they are not. Each document contributes `1/(k + rank)` per sys
 and the contributions are summed.
 
 A raw cosine score is a weak relevance signal on its own. Final ranking is
-`0.7 × vector similarity + 0.3 × lexical evidence`, multiplied by a small
+`0.6 × dense similarity + 0.4 × lexical coverage`, multiplied by a small
 trust weight so a purpose-written explainer can outrank a sprawling corporate
 policy page that merely shares vocabulary.
+
+Coverage is the fraction of query terms present in the chunk, and it tolerates
+inflection by matching on a five-character prefix (`deactivate`/`deactivation`,
+`delete`/`deletion`). Both inputs are **absolute** — comparable across queries —
+because the resulting score gates the scope and evidence decisions. A per-query
+normalised score cannot do that: it makes the best of any set look excellent.
+
+### Explicit structural references
+
+When a question names a section — "what does section 33 say" — similarity is the
+wrong tool. Dense embeddings handle statutory prose poorly, so the chunk carrying
+that section may never rank. Retrieval parses the reference and:
+
+1. promotes any candidate whose `section` metadata matches, and
+2. fetches the section directly from the store when it was not a candidate at all.
+
+This is why the citation can name "Section 33" and quote its actual text rather than
+a summary that happens to mention penalties.
 
 ## Chunking
 

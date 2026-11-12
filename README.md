@@ -157,6 +157,24 @@ Answer correctness still needs human scoring in the CSV — the rubric is in
 `tests/eval/rubric.md`, and `docs/evaluation.md` explains what the automatic
 metrics do and do not prove.
 
+A structured first pass is recorded in `reports/review_*.md`: mean **4.81/5**,
+median 5.0, distribution 84×5, 13×4, 3×3, 0×2, 0×1. It is explicitly labelled as an
+assistant review, not human verification — re-score the low rows and say who reviewed
+them before quoting a number.
+
+### Scoring answers against the rubric
+
+```bash
+make eval-live                                   # generate answers
+# write reports/review_scores.json: {"q001": {"score": 5, "note": "..."}, ...}
+make review                                      # annotate the CSV + summary
+```
+
+`scripts/apply_review.py` fills `answer_score` and `notes`, writes a per-category
+summary and lists the lowest-scoring answers so a reviewer checks those first. Its
+output is labelled as a first-pass review, never as human verification — state who
+reviewed the answers when you quote an accuracy figure.
+
 ## API
 
 ```

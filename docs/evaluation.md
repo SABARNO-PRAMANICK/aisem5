@@ -139,6 +139,75 @@ adding before trusting any of these numbers.
 scope? is there enough evidence?) must be comparable across queries. Per-query
 normalisation silently guarantees that the best of a bad set looks excellent.
 
+### 10. Statutory sections were truncated at page breaks
+
+**Symptom:** asked what Section 33 says, the system answered honestly that it only
+had a fragment: the text stopped at "it may, after giving the …".
+
+**Cause:** the PDF loader labelled sections per page. Section 33 begins near the
+bottom of page 16 and finishes on page 17, where the continuation lines have no
+heading. Page 17's text therefore became an untitled block, and the section was
+cited from half a sentence.
+
+**Fix (three parts):**
+
+1. **Carry the section label across pages**, so continuation text inherits the
+   section it belongs to.
+2. **Group chunks by section rather than by (section, page)** when a section exists,
+   so a statutory section is never split by a page boundary. Documents without
+   sections still group by page, so ordinary citations stay page-accurate.
+3. **Drop gazette marginalia and running headers.** The page sets body text at ~10 pt
+   and side notes at ~8 pt; plain extraction interleaves them, producing
+   "it may, after giving the Orders passed by Appellate Tribunal to be executable as
+   decree." Filtering spans below 9 pt, plus the repeated "GAZETTE OF INDIA" header
+   lines, restored readable statutory text.
+
+Section 33 now reads correctly from subsection (1) through the penalty factors.
+
+**Follow-on gap:** after that fix the section text was correct but still not
+*retrieved* — dense similarity for statutory prose is weak, so the repaired chunk
+ranked below a general "penalties" summary and the model again reported that the
+text was unavailable. Retrieval now parses an explicit reference ("section 33",
+"s. 33") and promotes the matching chunk, fetching it directly by metadata when it
+never became a candidate. Tested against Section 8 and Section 16 as well.
+
+**Root cause lesson:** fixing the data does not fix retrieval. A correct chunk that
+cannot be found is indistinguishable from a missing one.
+
+### 11. The fabricated-source guard stripped a correctly quoted URL
+
+**Symptom:** an answer about preserving evidence cited
+`https://www.cybercrime.gov.in`, and it was replaced with "(see cited source)",
+leaving the reader without the portal link.
+
+**Cause:** the guard allowed only URLs present in the *source metadata* — the
+`url` field of the retrieved documents. That URL appears inside the body of the
+CERT-In handbook, not as its metadata, so a grounded, correct citation was removed.
+
+**Fix:** a URL is now accepted if it matches retrieved source metadata **or** appears
+in the retrieved evidence text. The guard still removes genuinely invented links.
+
+**Root cause lesson:** "not in my metadata" is not the same as "invented". A guard
+that only checks one representation will delete true positives, and users notice a
+mangled answer more than they notice a plausible fabricated link.
+
+### 12. A test label was written from a document title, not its content
+
+**Symptom:** after the retrieval changes, "how do I block third-party cookies in
+Chrome?" failed against its expected source `chrome-privacy-settings`.
+
+**Cause:** the expectation had been set from the document's *title*. Reading the
+chunks showed the page is about Chrome connection **error messages**
+("Your connection is not private", "Connect to network") and contains no cookie
+settings at all. The label was wrong, not the retrieval.
+
+**Fix:** the expectation now names `curated-cookies-and-trackers`, `mdn-cookies` and
+`chrome-incognito-help`, which do answer the question.
+
+**Root cause lesson:** a test fixture is an assertion about the world and must be
+verified against content. Labelling by title is how a suite starts rewarding the
+wrong behaviour.
+
 ## Recommended triage after any live run
 
 The automatic percentages are a starting point, not a conclusion. Read the answers:
@@ -245,6 +314,37 @@ changes.
   Categories were chosen to cover the domain, not sampled statistically.
 - **Robustness to real users.** Demo questions are well formed. Real users write
   fragments, mix languages and change their minds mid-question.
+
+### Answer quality (assistant first pass)
+
+Automatic metrics cannot judge whether an explanation is clear or correct. A
+structured first pass was recorded with `scripts/apply_review.py`:
+
+```
+Reviewed            100/100
+Mean                4.81 / 5
+Median              5.0 / 5
+Distribution        5: 84 · 4: 13 · 3: 3 · 2: 0 · 1: 0
+Weakest categories  platform 4.40 · permissions 4.50 · concepts 4.75
+```
+
+> **This is a first pass written by the assistant, not human verification.** It
+> exists so a reviewer confirms or overrides 13 specific rows instead of starting
+> from 100 blank ones. Before quoting any accuracy figure, re-score the lowest rows
+> yourself and state in the report who reviewed the answers.
+
+The three 3s are the ones worth a person's attention:
+
+- **q007** — honest that the statutory definition was missing, but the Act does
+  define "personal data breach" in Section 2. The chunk ranks seventh against a
+  five-chunk budget.
+- **q020, q021** — both open by declining to give steps, then explain the principle.
+  The disclaimer is correct but arrives before the answer, which reads worse than the
+  content deserves.
+
+Thirteen 4s are almost all the same pattern: a correct, cited answer that cannot give
+platform-specific menu paths because the corpus holds policy documents rather than
+app walkthroughs.
 
 ## Reproducing
 

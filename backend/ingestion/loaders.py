@@ -80,8 +80,13 @@ def load_path(path: Path, title: str | None = None) -> LoadedDocument:
     return document
 
 
-def _split_statute_sections(text: str) -> list[str]:
-    """Split a statute page into section-headed parts so section numbers stay attached."""
+def _split_statute_sections(text: str) -> list[tuple[str | None, str]]:
+    """Split a statute page into (section number, text) parts.
+
+    Returns the label separately so the caller can carry it across pages: a section
+    that starts near the bottom of one page continues on the next, and those
+    continuation lines have no heading of their own.
+    """
     parts: list[tuple[str | None, list[str]]] = []
     current_label: str | None = None
     current: list[str] = []
@@ -98,13 +103,47 @@ def _split_statute_sections(text: str) -> list[str]:
     if current:
         parts.append((current_label, current))
 
-    out = []
+    out: list[tuple[str | None, str]] = []
     for label, lines in parts:
         body = "\n".join(lines).strip()
         if len(body) < 20:
             continue
-        out.append(f"[Section {label}] {body}" if label else body)
+        out.append((label, body))
     return out
+
+
+STATUTE_BODY_MIN_SIZE = 9.0
+STATUTE_NOISE = re.compile(
+    r"GAZETTE\s+OF\s+INDIA|^\s*\[\s*PART\s|^\s*\d{1,3}\s*$|^\s*(?:SEC|S)\.?\s*\d*\s*\]",
+    re.IGNORECASE,
+)
+
+
+def _statute_page_text(page) -> str:
+    """Page text with gazette marginalia and running headers removed.
+
+    Gazette pages set the body at ~10pt and side notes at ~8pt. PyMuPDF's plain text
+    extraction interleaves the side notes into the sentence they happen to sit beside,
+    producing text like "it may, after giving the Orders passed by Appellate Tribunal
+    to be executable as decree." Filtering by font size keeps the statute legible, and
+    the repeat header/footer lines are dropped separately.
+    """
+    data = page.get_text("dict")
+    out_lines: list[str] = []
+    for block in data.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        block_lines: list[str] = []
+        for line in block.get("lines", []):
+            text = "".join(
+                span["text"] for span in line.get("spans", [])
+                if span.get("size", 0) >= STATUTE_BODY_MIN_SIZE
+            )
+            if text.strip() and not STATUTE_NOISE.search(text):
+                block_lines.append(text)
+        if block_lines:
+            out_lines.append("\n".join(block_lines))
+    return "\n".join(out_lines)
 
 
 def _load_pdf(path: Path, title: str | None) -> LoadedDocument:
@@ -112,7 +151,6 @@ def _load_pdf(path: Path, title: str | None) -> LoadedDocument:
 
     blocks: list[Block] = []
     resolved_title = title
-    section_hits = 0
 
     with pymupdf.open(path) as pdf:
         metadata = pdf.metadata or {}
@@ -122,22 +160,32 @@ def _load_pdf(path: Path, title: str | None) -> LoadedDocument:
         page_texts = [page.get_text("text") or "" for page in pdf]
         page_count = pdf.page_count
 
-    section_hits = sum(
-        1 for text in page_texts for line in text.splitlines() if STATUTE_SECTION.match(line)
-    )
-    is_statute = section_hits >= 3
+        section_hits = sum(
+            1 for text in page_texts for line in text.splitlines() if STATUTE_SECTION.match(line)
+        )
+        is_statute = section_hits >= 3
 
+        if is_statute:
+            page_texts = [_statute_page_text(page) for page in pdf]
+
+    last_section: str | None = None
     for index, text in enumerate(page_texts, start=1):
         if is_statute:
-            for part in _split_statute_sections(text):
-                label = re.match(r"^\[Section (\d+)\]", part)
-                blocks.append(
-                    Block(
-                        text=part,
-                        page=index,
-                        section=f"Section {label.group(1)}" if label else None,
-                    )
-                )
+            for label, body in _split_statute_sections(text):
+                if label:
+                    last_section = f"Section {label}"
+                # A part without its own heading is the continuation of the section
+                # that started on the previous page. Without carrying the label the
+                # continuation became an untitled block, so Section 33 was cited from
+                # a fragment that stopped mid-sentence.
+                section = last_section
+                if label:
+                    numbered = f"[Section {label}] {body}"
+                else:
+                    # Continuation from the previous page: the section label is already
+                    # carried in metadata, so repeating it mid-sentence only adds noise.
+                    numbered = body
+                blocks.append(Block(text=numbered, page=index, section=section))
             continue
         for paragraph in text.split("\n\n"):
             paragraph = paragraph.strip()

@@ -65,12 +65,18 @@ class PreparedChat:
     early_reply: str | None = None
     in_scope: bool = True
     abstained: bool = False
+    # False for refusals where the retrieved chunks are irrelevant: showing source
+    # cards beside "I can't help with that" implies they support an answer that was
+    # never given, which is exactly the confusion this project is meant to avoid.
+    show_sources: bool = True
     retrieval_ms: int = 0
     extra_meta: dict[str, Any] = field(default_factory=dict)
 
     @property
     def sources(self) -> list[dict[str, Any]]:
-        return self.retrieval.sources() if self.retrieval else []
+        if not self.show_sources or self.retrieval is None:
+            return []
+        return self.retrieval.sources()
 
 
 def _build_messages(session: Session, question: str, evidence: str) -> list[dict[str, str]]:
@@ -136,6 +142,7 @@ def prepare(session_id: str | None, message: str) -> PreparedChat:
     # answered from evidence, however well the surrounding words match a topic.
     if unknown_entities(message):
         prepared.abstained = True
+        prepared.show_sources = False
         prepared.early_reply = (
             "My knowledge base doesn't cover the specific service you named, so I won't "
             "guess at its practices or policy.\n\n"
@@ -154,6 +161,7 @@ def prepare(session_id: str | None, message: str) -> PreparedChat:
     # domain vocabulary or a strongly relevant passage before generating.
     if not in_domain_vocabulary and result.top_relevance < STRONG_RELEVANCE:
         prepared.in_scope = False
+        prepared.show_sources = False
         prepared.early_reply = OUT_OF_SCOPE_REPLY
         store.append(session, message, prepared.early_reply)
         return prepared
@@ -162,6 +170,9 @@ def prepare(session_id: str | None, message: str) -> PreparedChat:
         prepared.in_scope = in_domain_vocabulary
         prepared.abstained = in_domain_vocabulary
         prepared.early_reply = NO_EVIDENCE_REPLY if in_domain_vocabulary else OUT_OF_SCOPE_REPLY
+        # The in-domain abstention tells the reader to check the linked documentation,
+        # so those sources stay. An out-of-scope redirect has nothing worth linking.
+        prepared.show_sources = in_domain_vocabulary
         store.append(session, message, prepared.early_reply)
         return prepared
 
@@ -180,7 +191,8 @@ def _finalise(
     finish_reason: str | None = None,
 ) -> dict[str, Any]:
     sources = prepared.sources
-    cleaned, used, report = citations.validate(raw_answer, sources)
+    evidence_text = prepared.retrieval.evidence_block() if prepared.retrieval else ""
+    cleaned, used, report = citations.validate(raw_answer, sources, evidence_text)
     answer = cleaned or NO_EVIDENCE_REPLY
 
     truncated = finish_reason == "length"

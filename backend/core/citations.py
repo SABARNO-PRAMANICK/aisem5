@@ -52,8 +52,21 @@ def _host(url: str) -> str:
     return re.sub(r":\d+$", "", host).lower()
 
 
-def strip_unverified_urls(answer: str, allowed_urls: Iterable[str]) -> tuple[str, list[str]]:
-    """Drop bare URLs the model produced that are not in the retrieved metadata.
+# Trailing characters that belong to prose or markdown, not to the URL. Without this
+# a bolded link "https://example.gov**" failed the host check and was stripped.
+URL_TRIM = ".,;:*_~'\""
+
+
+def _clean_url(url: str) -> str:
+    return url.rstrip(URL_TRIM)
+
+
+def strip_unverified_urls(
+    answer: str,
+    allowed_urls: Iterable[str],
+    grounded: set[str] | None = None,
+) -> tuple[str, list[str]]:
+    """Drop bare URLs the model produced that are not grounded in the sources.
 
     Code spans are left alone: an illustrative URL shape (`https://bank.example/login`)
     is part of an explanation, not a citation. Stripping it corrupted the sentence
@@ -61,6 +74,7 @@ def strip_unverified_urls(answer: str, allowed_urls: Iterable[str]) -> tuple[str
     """
     allowed = {url.rstrip("/") for url in allowed_urls if url}
     allowed_hosts = {_host(url) for url in allowed}
+    extra = grounded or set()
     removed: list[str] = []
 
     code_spans: list[str] = []
@@ -72,9 +86,14 @@ def strip_unverified_urls(answer: str, allowed_urls: Iterable[str]) -> tuple[str
     protected = CODE_SPAN.sub(stash, answer)
 
     def replace(match: re.Match[str]) -> str:
-        candidate = match.group(0).rstrip(".,;:")
+        candidate = _clean_url(match.group(0))
         host = _host(candidate)
-        if candidate.rstrip("/") in allowed or (host and host in allowed_hosts):
+        if (
+            candidate.rstrip("/") in allowed
+            or (host and host in allowed_hosts)
+            or candidate.rstrip("/") in extra
+            or (host and host in extra)
+        ):
             return match.group(0)
         removed.append(candidate)
         return "(see cited source)"
@@ -89,6 +108,7 @@ def strip_unverified_urls(answer: str, allowed_urls: Iterable[str]) -> tuple[str
 def validate(
     answer: str,
     sources: list[dict[str, Any]],
+    evidence_text: str = "",
 ) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     """Clean an answer and return every source it may reference.
 
@@ -96,10 +116,23 @@ def validate(
     cites [1] and [2] but the response carried only one card, [2] becomes unclickable.
     Keeping the full retrieved set preserves marker-to-source numbering, and `cited`
     records which numbers the answer actually used.
+
+    A URL is accepted if it is one of the retrieved source URLs *or* it appears inside
+    the retrieved evidence. The second rule matters: a source document often contains
+    the canonical link in its body (the CERT-In handbook prints cybercrime.gov.in), and
+    the model quoting that link is grounded, not inventing.
     """
     allowed_urls = [str(s["url"]) for s in sources if s.get("url")]
+    grounded = set()
+    for url in URL.findall(evidence_text or ""):
+        cleaned_url = _clean_url(url)
+        grounded.add(cleaned_url)
+        host = _host(cleaned_url)
+        if host:
+            grounded.add(host)
+
     cleaned, bad_markers = strip_unknown_markers(answer, len(sources))
-    cleaned, bad_urls = strip_unverified_urls(cleaned, allowed_urls)
+    cleaned, bad_urls = strip_unverified_urls(cleaned, allowed_urls, grounded)
     markers = extract_markers(cleaned)
     report = {
         "markers": markers,

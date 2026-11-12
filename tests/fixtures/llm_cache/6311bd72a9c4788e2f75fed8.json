@@ -1,0 +1,29 @@
+{
+  "question": "Can Instagram track my location if I turn off location permission?",
+  "text": "**Direct answer:** With location permission off, the operating system should stop giving the app precise GPS, Wi-Fi and cell-tower coordinates [2] — but that does not make you invisible, because apps can still infer location from what you post and do inside them [1][3].\n\n**Explanation**\nThe location permission only governs access to *device-derived* location. When it is switched off, the OS should not hand over precise coordinates, and on modern Android and iOS you can also choose approximate location or restrict access to \"while using the app\" [2]. What remains is indirect: geotags and check-ins on posts reveal where you are or were, and posting about a trip while you are away also signals that your home is empty [3]. In-app data matters too — saved addresses and place history stored inside the app persist independently of the system permission, and your advertising identifier and ad-personalisation settings affect how location-relevant ads are targeted [1].\n\nI should be clear about a gap: the retrieved evidence describes location permissions and social-media location privacy in general terms. It does not contain Instagram-specific documentation, so I can't tell you exactly what Instagram does or does not infer, or where its settings sit in the current app version.\n\n**Recommended steps**\n1. Set location to \"approximate\" unless a feature genuinely needs precise coordinates, and use \"while using the app\" rather than \"always\" [1].\n2. Audit which apps have background location, and turn on the system indicator plus check the privacy dashboard for recent access [1].\n3. Strip location metadata before sharing original photos, or share through an app that removes it [1].\n4. Reset or limit your advertising identifier and turn off ad personalisation where the platform allows [1].\n5. Remove location from posts and turn off precise location for the camera app — and consider posting travel photos after you return [3].\n6. Review saved addresses and place history inside the apps you use, not only the system permission [1].\n\nIf you use live location sharing with specific contacts, check who can see it, how long it lasts, and how to stop it — and note that live sharing depends on device location permission, so revoking that permission ends the signal [4].\n\n**Limitations**\nGuidance varies by platform and OS version (Android, iOS, and app-level settings differ), and this may change between app releases. For Instagram's exact data practices, check its own privacy policy and in-app privacy settings; for device-level controls, your platform's official documentation is authoritative.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 749,
+    "prompt_tokens": 1844,
+    "total_tokens": 2593,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 230,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 1792,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

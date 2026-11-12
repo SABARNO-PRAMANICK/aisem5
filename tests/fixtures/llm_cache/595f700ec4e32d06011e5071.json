@@ -1,0 +1,29 @@
+{
+  "question": "Are cookies the only way websites track me?",
+  "text": "**No — cookies are one of several tracking mechanisms.** Websites and apps also use pixels, browser storage, server-side tracking, link parameters, and browser fingerprinting, and many of these keep working even when cookies are blocked [1].\n\n**Why it matters:** Cookies get most of the attention, partly because third-party cookies let a single server build a profile of your browsing across many sites — the \"chased around the web by adverts\" effect [3]. But if you only clear or block cookies, you may still be tracked by other means: tiny images or scripts that report a page or email was opened, browser local storage and IndexedDB that persist without cookies, events sent from a company's own server that cookie blocking cannot see, identifiers embedded in links and redirects (common in email campaigns), and device fingerprinting that combines device characteristics into a probabilistic identifier [1].\n\n**Recommended steps**\n\n1. **Use consent banners properly.** A banner should let you refuse non-essential cookies as easily as you accept. Necessary cookies for login and security generally don't need consent; advertising and analytics usually do. If a banner only offers \"accept\", look for a settings or preferences link, or use your browser controls [2].\n2. **Rely on browser-level controls and extensions, not just cookie deletion.** Browsers have been blocking third-party cookies by default or moving in that direction, and other settings or extensions can block tracking cookies too [3].\n3. **Don't assume private/incognito mode solves tracking.** Private mode stops the browser keeping local history, cookies and form data after the window closes, but it does not stop fingerprinting and does not make you anonymous [5]. It prevents local persistence, which is not the same as preventing tracking [5].\n4. **Treat email as a tracking channel.** Because pixels and beacons can report that an email was opened, and campaign links can carry identifiers [1], check whether your email client offers control over loading remote images — the evidence here doesn't cover specific clients, so check your provider's documentation.\n\n**Limitations**\n\n- The evidence explains what these mechanisms are, but does not document specific per-browser or per-app settings for disabling each one, so I can't give exact menu paths without guessing.\n- Blocking cookies can break some third-party components such as social media widgets [3], so expect occasional site breakage.\n- Server-side tracking is specifically described as invisible to browser cookie blocking [1], so no browser setting fully addresses it.\n- Rules on consent banners are jurisdiction-specific (for example EU/UK-style consent requirements versus other regimes); the evidence states the general principle but not the legal detail for your country. If you tell me your country, I can flag where that matters, though you should treat this as general information, not legal advice.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 1006,
+    "prompt_tokens": 1839,
+    "total_tokens": 2845,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 432,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

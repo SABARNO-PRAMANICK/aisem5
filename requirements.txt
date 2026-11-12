@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+openai
+httpx
+chromadb
+fastembed
+rank-bm25
+tiktoken
+pymupdf
+trafilatura
+beautifulsoup4
+python-docx
+tenacity

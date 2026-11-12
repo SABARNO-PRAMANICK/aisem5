@@ -1,0 +1,29 @@
+{
+  "question": "Can an app see my contacts if I deny the contacts permission?",
+  "text": "**Direct answer:** No — denying the contacts permission stops the app from reading your address book directly on your device [4]. But it does not guarantee the app learns nothing about your contacts: it may still pick up information about them indirectly, for example if other people who use the app grant access and share their address books [1].\n\n**Why it matters:** A permission dialog is a technical gate, not a full explanation of purpose — the permission controls access to the resource, while the app's privacy policy (not the prompt) describes what the app does with data and how long it keeps it [2]. So \"denied\" means \"no direct read of my contacts,\" not \"no knowledge of my social graph.\"\n\n**What to do:**\n1. On iPhone, go to Settings > Privacy & Security, tap Contacts (or another information category), and check the list of apps that requested access — you can turn access on or off for any app on the list [3].\n2. Review the app's privacy policy to see what it says about contact data and retention, since the permission prompt won't tell you [2].\n3. Treat a request that doesn't fit the app's purpose as a warning sign — a torch app asking for contacts is technically possible but has no obvious reason to need it [2].\n\n**Limitations:** The evidence covers the general principle of indirect contact discovery and iOS settings paths; it does not detail Android or per-app-version behaviour, or how any specific app implements contact matching. Apple's steps may vary by iOS version [3].",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 402,
+    "prompt_tokens": 1365,
+    "total_tokens": 1767,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 84,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

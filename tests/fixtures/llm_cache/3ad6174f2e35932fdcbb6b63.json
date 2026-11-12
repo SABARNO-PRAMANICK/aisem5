@@ -1,0 +1,29 @@
+{
+  "question": "What does the DPDP Act say about children's data?",
+  "text": "**Direct answer:** India's DPDP Act, 2023 gives children special protection: a platform generally needs **verifiable consent from a parent or guardian** before processing a child's personal data, and the Act places **restrictions on tracking, behavioural monitoring and targeted advertising directed at children** [1]. The only exception described in the government explainer is where the processing relates to **essential services such as healthcare, education or real-time safety** [2].\n\n**Why it matters:** Children are treated as a group that cannot meaningfully consent on their own, so the law shifts responsibility onto the parent or guardian — and onto the organisation collecting the data. Under the Act's definitions, for a child the \"Data Principal\" (the individual whose data it is) **includes the parent or lawful guardian** [4], which is what makes parental consent the operative mechanism. Getting this wrong is expensive: violations of obligations relating to children can attract penalties of **up to ₹200 crore** [4]. This connects to the Act's broader principles — consent and transparency, purpose limitation, data minimisation, storage limitation, security safeguards and accountability — which apply to every stage of processing [4].\n\n**Recommended steps**\n\nIf you are a parent or guardian:\n1. When a service asks for a child's age or asks you to confirm you are the parent, treat that as the consent gate — read what data it wants before agreeing [1][2].\n2. Ask what is collected, whether it is actually needed for the feature your child wants, how long it is kept, and whether you can delete it [5].\n3. If the answers are vague, restrict what you provide or pick an alternative service [5].\n4. Pay particular attention to settings that enable profiling, behavioural monitoring or targeted advertising, since the Act specifically restricts these for children [1].\n\nIf you are building or choosing a service:\n1. Identify whether any user could be a child, and design a verifiable parental consent flow rather than a self-declaration [1][2].\n2. Switch off behavioural monitoring and targeted advertising for child accounts by default [1].\n3. Document why each field of children's data is necessary — the purpose limitation and data minimisation principles apply [4].\n\n**Limitations**\n\n- The retrieved evidence does **not** state the age at which someone counts as a child under the Act, nor the detailed mechanics of how \"verifiable\" parental consent must be obtained. Check the Act text and the DPDP Rules themselves for those specifics.\n- The essential-services carve-out is described generally (\"healthcare, education or real-time safety\") in the government explainer [2]; the exact scope and any conditions are set out in the legislation and rules, not in this evidence.\n- The evidence describing the Act [1][3] is curated summary material, and the Rules material [2][4] is a government explainer rather than the legal text.\n- This is India-specific and general information only, not legal advice — and compliance expectations for organisations depend on provisions being in force and on subordinate rules, so verify the current status before relying on it.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 864,
+    "prompt_tokens": 2186,
+    "total_tokens": 3050,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 229,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 640,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

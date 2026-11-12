@@ -1,0 +1,29 @@
+{
+  "question": "How do I disable microphone access for an app on Android?",
+  "text": "**Direct answer:** You do it through Android's system settings, not inside the app — open the app's permission page in Settings and set Microphone to \"Don't allow.\" The operating system, not the app, enforces that decision [1].\n\n**Explanation**\n\nA permission is an operating-system control that determines whether an app can request a category of data or hardware, and microphone access is one of the standard permission groups [1]. Because the OS enforces it rather than the app, revoking it stops future access to the microphone. However, revoking does **not** retroactively delete audio or data the app already captured while permission was granted [1]. This is also a control you can realistically manage yourself as an individual — OS permissions for microphone, camera, location, contacts and photos are among the things users can usually control [5].\n\n**Recommended steps**\n\n1. Open **Settings → Apps** (or \"Apps & notifications\"), find the specific app, and open its **Permissions** section. Reviewing permissions per app in system settings and revoking anything you don't recognise or need is the recommended habit [2].\n2. Set **Microphone** to denied. Grant permissions when a feature actually needs them rather than at install time [2].\n3. If the app offers \"While using the app\" versus \"Always\" for sensitive resources, prefer the narrower option — that advice is given specifically for location, but the same least-privilege principle applies [2].\n4. Use Android's **Privacy Dashboard** to review permission use by category and revoke access in one place; it shows which categories have been used rather than requiring you to hunt through each app [2].\n5. Re-check permissions every few months, since apps you installed long ago may hold access you no longer want them to have [2].\n\n**Limitations**\n\n- The retrieved evidence confirms *where* to act (per-app permissions in system settings, and the Privacy Dashboard) but does **not** include exact menu labels or paths for specific Android versions or manufacturer skins (Samsung, Pixel, etc.). Menu wording shifts between versions, so confirm against the official Android documentation for your version [3].\n- Revoking microphone access limits what the app obtains directly, but it can't stop inferences drawn from data you voluntarily hand over, or from network-level information; and on a shared device your settings don't protect other accounts on it [3].\n- If your concern is a *website* in a browser rather than an app, that's handled by browser permission prompts for `microphone` through the Media Capture and Streams API, which is a separate mechanism from Android app permissions [4].\n\nWhich Android version and phone manufacturer are you on? The exact menu names differ, and I can be more precise if you tell me.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 804,
+    "prompt_tokens": 1598,
+    "total_tokens": 2402,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 235,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

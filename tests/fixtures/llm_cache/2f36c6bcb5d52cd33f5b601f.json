@@ -1,0 +1,29 @@
+{
+  "question": "Does private browsing make me anonymous?",
+  "text": "**No — private browsing does not make you anonymous.** It stops your browser from keeping local history, cookies and form data after the window closes, but it does not hide your activity from your internet provider, employer or school network, the websites you visit, or the servers you log into [2].\n\n**Why this matters**\n\nThe common misconception is that private mode prevents tracking. What it actually prevents is *local persistence* — traces being saved on your own device — which is a different thing [2]. It also does not stop fingerprinting [2].\n\nGoogle makes the same point about Chrome Incognito: it \"can help keep your browsing private from other people who use your device,\" but websites and apps that integrate Google services such as ads and analytics still share information with Google when you visit them — and this happens regardless of which browser or browser mode you use [3][4].\n\nIf you sign in to the same accounts, a VPN won't make you anonymous either, since it doesn't prevent cookies, fingerprinting, or tracking by logged-in accounts [1].\n\n**What private mode does and doesn't do**\n\n| Private browsing… | Reality |\n|---|---|\n| Clears local history/cookies on close | Yes — after the window closes [2] |\n| Hides activity from your ISP or network | No [2] |\n| Hides visits from websites and servers you log into | No [2] |\n| Stops fingerprinting | No [2] |\n| Keeps downloaded files and bookmarks | Usually kept [2] |\n\n**Recommended steps if anonymity or reduced tracking is your actual goal**\n\n1. Decide which threat you care about: other people using your device, the websites you visit, your network operator, or advertisers. Private mode meaningfully helps only with the first [2].\n2. To limit ads/analytics profiling, adjust the history and personalisation controls in your account settings, which let you choose whether some types of data are saved to your account and how they're used [3].\n3. To keep your IP address from the sites you visit, you'd need a VPN — but understand that this means choosing a different party to trust, since the VPN provider can see your traffic metadata and, depending on configuration, more [1].\n4. Minimise the personal information you share online and avoid making sensitive information public [5].\n5. If you want to browse without a persistent profile at all, sign out of accounts — that's the factor a VPN and private mode both fail to address [1].\n\n**Limitations**\n\n- The evidence describes private browsing and VPNs generically across browsers; exact behaviour (for example, whether downloaded files or bookmarks persist) can vary by browser and version, so check your specific browser's documentation.\n- Private mode in Chrome is described by Google as helping keep browsing private from other people who use your device — that is a narrower claim than anonymity [3][4].\n- None of the retrieved evidence covers jurisdiction-specific rules or anonymity tools beyond private mode and VPNs, so I can't speak to those here.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 663,
+    "prompt_tokens": 1813,
+    "total_tokens": 2476,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 40,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

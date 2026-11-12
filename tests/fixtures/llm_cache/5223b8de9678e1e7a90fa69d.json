@@ -1,0 +1,29 @@
+{
+  "question": "How do I ask a company to delete my personal data?",
+  "text": "Start with the company's own data controls (account settings or privacy dashboard), and if there's no self-service option, send a short written request to the privacy contact or grievance officer named in the privacy policy [1].\n\n**Why it matters**\n\nDeletion isn't always instant or total. Companies often delay erasure and keep some data for legal, security, or accounting reasons, so it helps to know upfront what will actually be removed and what will be retained [1]. Getting a written confirmation gives you something to escalate with if the response is poor [1][2].\n\n**Recommended steps**\n\n1. Check the service's own controls first: account settings, privacy dashboard, data download/export, and any delete-account option [1].\n2. Read the deletion page carefully. Note whether deletion is immediate or delayed, and what is retained [1].\n3. If there's no self-service option, find the privacy contact or grievance officer in the privacy policy [1].\n4. Write a short, specific request that includes your name and account email or username, a clear statement of what you want deleted (account and associated data, or a specific field corrected), the date, a request for written confirmation, and a request to be told about any legal retention that applies [1][2].\n5. Keep a copy of both your request and their response [1].\n6. If the answer is unsatisfactory, escalate through the company's grievance process and then to the relevant regulator or data protection authority where one applies [1].\n\n**What a real retention clause looks like**\n\nIt's worth reading the privacy policy's retention section before you write. For example, OpenAI states that once you delete personal data such as ChatGPT conversations, specific Memories, or your account, it is removed from their systems within 30 days unless they need to keep it longer for legal, safety, security, or financial-record purposes — and that they keep an audit record of the erasure request itself to verify compliance [3]. Temporary Chats are likewise auto-deleted within 30 days unless retention is needed for safety or legal reasons [3]. Expect similar carve-outs elsewhere.\n\n**Jurisdiction note (India)**\n\nUnder the Digital Personal Data Protection framework, individuals can request erasure of personal data in certain situations, and the Data Fiduciary must consider and act on the request within the permitted time [4]. Data Fiduciaries must address access, correction, updating, or erasure requests within a maximum of ninety days, and must provide a point of contact for personal data queries, which may be a designated officer or a Data Protection Officer [4]. Individuals can also nominate someone to exercise these rights on their behalf [4].\n\n**Limitations**\n\n- The exact rights, deadlines, and escalation routes depend on your country and on whether the company is covered by that law; the India-specific points above come from a government explainer on the 2025 Rules, and other jurisdictions differ [4].\n- Deletion requests generally cannot override a company's legal retention obligations, so some data may remain even after a successful request [1][3].\n- This is general information, not legal advice.\n\nIf you tell me the company and your country, I can point you to the right contact route and escalation body.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 764,
+    "prompt_tokens": 2112,
+    "total_tokens": 2876,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 104,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

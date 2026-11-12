@@ -1,0 +1,29 @@
+{
+  "question": "What should I do if I clicked a phishing link and entered my password?",
+  "text": "**Act now — assume the password is compromised.** Change that password immediately from a different, trusted device, then sign out of all active sessions and turn on stronger multi-factor authentication [1].\n\n**Why it matters:** A fake login page passes whatever you type straight to the attacker, who can then sign in as you. In the CISA example, \"Omar\" entered his credentials on a lookalike site and the attackers used them to steal his password and card details and make purchases — recovering the losses took hours on the phone with his bank and the retailer [3]. Speed is the thing you control.\n\n**Recommended steps**\n\n1. **Stop interacting.** Don't enter anything more on that page or reply to the message — just close it and delete the message rather than clicking any link in it, including \"unsubscribe\" [2].\n2. **Change the password** for the affected account from a different, trusted device. If you reused that password anywhere else, change it there too [1].\n3. **Revoke active sessions** and sign out of all devices for that account [1].\n4. **Enable or reset multi-factor authentication.** Prefer an authenticator app or a passkey over SMS codes [1]. (This matters because if the attacker already has your password, SMS interception or a shared code can be the remaining gap.)\n5. **Audit the account for changes the attacker may have made** — new forwarding rules, recovery addresses, linked devices, and added payment methods are common [1]. In Gmail, check your settings for unfamiliar activity [5].\n6. **If a financial account or card was involved**, call your bank using the number on your card or in the official app and ask them to block or freeze the relevant transactions [1]. In India, the national cybercrime helpline is 1930 and the portal is cybercrime.gov.in [1].\n7. **Warn your contacts** if messages were sent from your account, and **report** the message to the platform and to the official cybercrime channel for fraud [1]. In Gmail, reporting as phishing also helps Google block future scammers [5].\n\n**Quick gut-check for next time:** the attacker's edge is urgency and a link that isn't quite right. Warning signs include messages demanding an immediate response, sender addresses that don't match the real domain, and links that don't go where they claim [3][4]. Type the organisation's address directly instead of clicking [3], and hover over a link on desktop to preview the real web address before clicking [5]. Remember that legitimate providers don't ask for your password by email, message, or phone call [5].\n\n**Limitations**\n\n- The evidence covers the immediate recovery sequence but does not describe account-specific menus, so the exact wording of \"sign out of all devices,\" \"revoke sessions,\" or \"forwarding rules\" will differ between Google, Microsoft, Apple, and other providers, and between app and browser versions.\n- Step-by-step recovery for a fully locked-out account (password already changed by the attacker) is not covered here; use the provider's official account-recovery flow.\n- The 1930 helpline and cybercrime.gov.in portal are India-specific [1]. If you're elsewhere, use your national cybercrime or data protection authority's reporting channel.\n- This is general information, not legal advice.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 765,
+    "prompt_tokens": 2164,
+    "total_tokens": 2929,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 75,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 640,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-11-12T14:49:50+00:00",
+  "verify_only": false,
+  "results": [
+    {
+      "id": "meta-privacy-center",
+      "title": "Meta Privacy Center",
+      "category": "platforms",
+      "url": "https://www.facebook.com/privacy/center/",
+      "status": "local",
+      "detail": "manual source, no automated fetch",
+      "path": null,
+      "bytes": null,
+      "checked_at": "2026-11-12T14:49:50+00:00"
+    }
+  ]
+}

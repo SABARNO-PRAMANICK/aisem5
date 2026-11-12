@@ -1,0 +1,29 @@
+{
+  "question": "How do I turn on multi-factor authentication and what kind should I use?",
+  "text": "**Direct answer:** Turn MFA on in each account's security settings — usually under \"Security,\" \"Sign-in & security,\" or \"Two-factor authentication\" — and when offered a choice, prefer a passkey or hardware security key first, then an authenticator app, and treat SMS as a last resort [4].\n\n**Why it matters**\n\nMFA means using more than just a password to access an account — for example a code, a fingerprint, or a prompt on a trusted device — and it helps prevent others from getting in even if your password leaks [2]. But not all second factors are equally strong. Passkeys and FIDO2 hardware keys are phishing-resistant because they're bound to the real site's origin; authenticator app codes (TOTP) are strong against password leaks but you can still be tricked into typing a code into a fake site; SMS and voice codes are vulnerable to SIM swap, interception, and social engineering; and email codes are only as strong as the email account they arrive in [4]. Cryptographic authenticators generally work as \"something you have\" activated by something you know or are [3].\n\n**Recommended steps**\n\n1. Start with your most important accounts: email (the master key to everything else), banking, and your password manager.\n2. Look in the account's security settings for \"two-factor,\" \"2-step verification,\" or \"MFA,\" and follow the setup prompts.\n3. If the service offers a passkey or security key, choose that first; otherwise choose an authenticator app, then SMS [4].\n4. When using app-based codes, enter the code promptly — time-based codes expire, so keep an eye on the countdown and allow for the back-and-forth between your authenticator and the login screen [1].\n5. Combine MFA with strong, unique passwords for each account, and lock your devices with a strong password or passcode [5].\n\n**Limitations**\n\n- The retrieved evidence does not include step-by-step menus for specific services, devices, or app versions, so I can't give you exact tap-by-tap instructions — those differ between Google, Apple, Microsoft, banks, and social platforms, and change over time. Check the provider's own official help pages for the current path.\n- Guidance on which factor is \"best\" is general; some services and regulated industries may require a specific factor type [3].\n- CERT-In's handbook notes you should also avoid public Wi-Fi for sensitive transactions and be cautious with sensitive data on shared devices — MFA doesn't compensate for an unsafe network or a compromised device [5].\n\nIf you tell me which specific service and device you're using, I can point you to the right settings area to look for.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 730,
+    "prompt_tokens": 1969,
+    "total_tokens": 2699,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 171,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

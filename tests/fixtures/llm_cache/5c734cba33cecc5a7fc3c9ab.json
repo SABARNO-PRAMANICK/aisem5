@@ -1,0 +1,29 @@
+{
+  "question": "What are the warning signs of a SIM swap?",
+  "text": "**Direct answer:** The main warning signs are losing mobile service where it normally works (or seeing \"no SIM\"), getting notifications that your number is being ported, and receiving password reset emails or security alerts you never triggered [1].\n\n**Explanation:** A SIM swap happens when someone persuades or compromises your mobile carrier into transferring your number to a SIM they control [2]. Because many services use SMS for login codes and password recovery, the attacker can then reset your passwords and intercept your second factors [2]. That's why the signs often show up as a mix of phone problems and account problems at the same time.\n\n**Warning signs to watch for** [1]:\n1. Your phone suddenly loses service in a place where it normally works, or shows \"no SIM.\"\n2. You receive messages that your number is being ported, or a carrier notification you did not request.\n3. Password reset emails or security alerts arrive that you did not trigger.\n4. You are locked out of accounts, or a recovery email or phone number has been changed.\n5. Contacts receive messages or calls from your number that you did not send.\n6. Unexpected MFA prompts or login notifications appear.\n\n**If you notice these, act quickly:**\n- Contact your mobile carrier immediately from another phone and ask them to freeze or restore your number.\n- Change passwords on important accounts from a device that isn't affected, starting with email and banking.\n- Check and update your account recovery details, and report the incident to the relevant platform.\n- Where possible, move away from SMS-based codes to an authenticator app or a hardware security key. NIST guidance notes that verifiers should consider risk indicators such as device swap, SIM change, and number porting before using the phone network to deliver authentication secrets [3], and that alternative authenticator types should be available [3].\n\n**Limitations:** The warning-sign list is general guidance and doesn't cover every case — some swaps produce no obvious phone symptoms at all. Carrier procedures for reporting a swap, and the account recovery options available, vary by country and provider, so check your carrier's official support pages for the exact steps. Related attacks such as SIM cloning or port-out fraud produce similar results [2].",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 480,
+    "prompt_tokens": 1786,
+    "total_tokens": 2266,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 28,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

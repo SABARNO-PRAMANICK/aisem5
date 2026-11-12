@@ -1,0 +1,29 @@
+{
+  "question": "What is the DPDP Act, 2023 and what rights does it give me?",
+  "text": "**Direct answer:** The Digital Personal Data Protection Act, 2023 is India's main law governing how digital personal data is collected and processed [3]. It gives you, as an individual, rights to access your data, correct it, erase it, nominate someone to act for you, and raise grievances [4].\n\n**Explanation**\n\nThe Act was passed by Parliament on 11 August 2023 [1]. It covers personal data held in digital form, and also non-digital records that are later digitised. \"Personal data\" is defined as data about an identifiable individual [3].\n\nUnder the Act you are treated as a \"Data Principal,\" and — **subject to the Act's conditions and exceptions** — you can [4]:\n\n- **Ask for access** to the personal data held about you;\n- **Ask for correction** of inaccurate or incomplete data;\n- **Ask for erasure** of your data;\n- **Nominate another person** to exercise your rights on your behalf in the event of your death or incapacity;\n- **Use grievance redressal** — raise a complaint with the organisation first, and there is also a route to complain to the Data Protection Board [4].\n\nThe Act became fully operational when the government notified the Digital Personal Data Protection Rules, 2025 on 14 November 2025, after a consultation that drew 6,915 public inputs [1]. The framework is described as placing equal weight on individual rights and lawful data processing [1].\n\nTwo groups get extra protection. Where a child's personal data is involved, verifiable consent from a parent or guardian is required, unless the processing relates to essential services such as healthcare, education or real-time safety [2]. Where a person with a disability cannot make legal decisions even with support, a lawful guardian — verified under the relevant laws — must give consent [2]. The Act also amended Section 8(1)(j) of the RTI Act so that personal information is disclosed only after the privacy interests involved are considered, while Section 8(2) still allows disclosure where public interest outweighs potential harm [2].\n\n**Recommended steps**\n\n1. Before exercising a right, check the organisation's privacy notice for how it says requests are handled — the core questions to ask any service are what it collects, whether it needs it for the feature you want, how long it keeps it, whether it shares it, and whether you can delete it [5].\n2. Send an access or correction request to the organisation's designated grievance contact, keeping a copy of the request and the date.\n3. If you get no satisfactory response, escalate through the grievance redressal route and then to the Data Protection Board [4].\n\n**Limitations**\n\n- Your rights are expressly \"subject to the Act's conditions and exceptions\" [4]; the evidence here does not set out those exceptions or the timelines and procedures for making requests.\n- The retrieved material does not cover the Act's obligations on organisations, penalties, or how the Board's complaint process works in practice, so I can't describe those accurately.\n- This is general information, not legal advice, and it is specific to India. If your data is held by a service in another country, different law may apply.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 923,
+    "prompt_tokens": 2154,
+    "total_tokens": 3077,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 265,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

@@ -1,20 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #0b0f14;
-  --color-ink-900: #0f151c;
-  --color-ink-850: #121a23;
-  --color-ink-800: #16202b;
-  --color-line: #1e2b38;
-  --color-line-soft: #17222d;
-  --color-fog: #8b9aa8;
-  --color-mist: #c3ced8;
-  --color-paper: #e8eef4;
-  --color-teal: #4fd1c5;
-  --color-teal-dim: #2c8f88;
-  --color-peri: #7c9eff;
-  --color-amber: #f5b75a;
-  --color-rose: #f2777a;
+  /* Base palette: warm charcoal, not pure black. */
+  --color-base-950: #0a0a0c;
+  --color-base-900: #101012;
+  --color-base-850: #16161a;
+  --color-base-800: #1c1c22;
+  --color-base-750: #232329;
+  --color-base-700: #2a2a32;
+  --color-base-600: #36363f;
+  --color-base-500: #4a4a56;
+
+  --color-fog: #7a7d8a;
+  --color-mist: #b0b4c2;
+  --color-paper: #f2f2f5;
+
+  /* Accent: warm amber/gold — evidence, citations, primary action. */
+  --color-amber-300: #f3d28b;
+  --color-amber-400: #e9b968;
+  --color-amber-500: #d49e4a;
+  --color-amber-600: #a97932;
+  --color-amber-950: #1f170b;
+
+  /* Secondary: muted indigo — links, metadata, subtle emphasis. */
+  --color-indigo-400: #8b9bd6;
+  --color-indigo-500: #6b7dbd;
+  --color-indigo-600: #4e5d96;
+
+  /* Semantic */
+  --color-warn: #e0ac57;
+  --color-warn-bg: #1c170d;
+  --color-error: #d66b6e;
+  --color-error-bg: #1c1213;
+  --color-success: #7ac09a;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
@@ -26,33 +44,31 @@
   }
 
   body {
-    @apply bg-ink-950 text-paper antialiased;
+    background-color: var(--color-base-950);
+    color: var(--color-paper);
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(60rem 32rem at 12% -10%, rgba(79, 209, 197, 0.09), transparent 60%),
-      radial-gradient(50rem 28rem at 88% -6%, rgba(124, 158, 255, 0.08), transparent 62%);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background: rgba(79, 209, 197, 0.28);
+    background: rgba(212, 158, 74, 0.25);
     color: #fff;
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid var(--color-amber-400);
     outline-offset: 2px;
     border-radius: 6px;
   }
 
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-thumb {
-    background: #24323f;
-    border-radius: 999px;
+    background: var(--color-base-700);
+    border-radius: 4px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
@@ -61,71 +77,113 @@
 
 @layer components {
   .md {
-    @apply text-[0.95rem] leading-7 text-mist;
+    color: var(--color-mist);
+    font-size: 0.96rem;
+    line-height: 1.7;
   }
   .md > * + * {
-    @apply mt-3;
+    margin-top: 0.75rem;
   }
   .md strong {
-    @apply font-semibold text-paper;
+    color: var(--color-paper);
+    font-weight: 600;
   }
   .md a {
-    @apply text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal;
+    color: var(--color-amber-400);
+    text-decoration: underline;
+    text-decoration-color: rgba(212, 158, 74, 0.35);
+    text-underline-offset: 2px;
+    transition: text-decoration-color 150ms ease;
+  }
+  .md a:hover {
+    text-decoration-color: var(--color-amber-400);
   }
   .md h1,
   .md h2,
   .md h3 {
-    @apply mt-5 font-semibold text-paper;
+    color: var(--color-paper);
+    font-weight: 600;
+    margin-top: 1.25rem;
+    margin-bottom: 0.35rem;
   }
   .md h1 {
-    @apply text-lg;
+    font-size: 1.05rem;
   }
   .md h2 {
-    @apply text-base;
+    font-size: 0.95rem;
   }
   .md h3 {
-    @apply text-sm uppercase tracking-wide text-fog;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-fog);
+  }
+  .md ul,
+  .md ol {
+    padding-left: 1.25rem;
   }
   .md ul {
-    @apply list-disc space-y-1.5 pl-5;
+    list-style-type: disc;
   }
   .md ol {
-    @apply list-decimal space-y-1.5 pl-5;
+    list-style-type: decimal;
+  }
+  .md li {
+    margin-top: 0.35rem;
   }
   .md li::marker {
-    @apply text-teal/70;
+    color: var(--color-amber-500);
   }
   .md code {
-    @apply rounded bg-ink-800 px-1.5 py-0.5 font-mono text-[0.82em] text-teal;
+    border-radius: 4px;
+    background-color: var(--color-base-800);
+    padding: 0.15rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--color-amber-300);
   }
   .md pre {
-    @apply overflow-x-auto rounded-xl border border-line bg-ink-900 p-3;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-base-700);
+    background-color: var(--color-base-850);
+    padding: 0.75rem;
   }
   .md pre code {
-    @apply bg-transparent p-0 text-mist;
+    background-color: transparent;
+    padding: 0;
+    color: var(--color-mist);
   }
   .md blockquote {
-    @apply border-l-2 border-teal/40 pl-3 text-fog;
+    border-left: 2px solid var(--color-amber-500);
+    padding-left: 0.75rem;
+    color: var(--color-fog);
+    font-style: italic;
   }
   .md table {
-    @apply w-full border-collapse text-sm;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
   }
   .md th,
   .md td {
-    @apply border-b border-line px-2 py-1.5 text-left;
+    border-bottom: 1px solid var(--color-base-700);
+    padding: 0.35rem 0.5rem;
+    text-align: left;
   }
   .md th {
-    @apply font-semibold text-paper;
+    color: var(--color-paper);
+    font-weight: 600;
   }
   .md hr {
-    @apply border-line;
+    border-color: var(--color-base-700);
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -134,7 +192,7 @@
 }
 
 .animate-rise {
-  animation: rise 220ms ease-out both;
+  animation: rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes blink {
@@ -154,7 +212,7 @@
   height: 1.05em;
   margin-left: 2px;
   vertical-align: -0.15em;
-  background: var(--color-teal);
+  background: var(--color-amber-400);
   animation: blink 1s step-end infinite;
 }
 

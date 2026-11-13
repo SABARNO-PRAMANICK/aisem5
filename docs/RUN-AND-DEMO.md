@@ -28,12 +28,21 @@ Two rules before you start:
 
 Three commands. Do this first, every time, so nothing surprises you on the day.
 
-```bash
+```zsh
 export PATH="$PWD/.tools/node/bin:$PWD/.tools/uv:$PATH"
-
-make check     # ~10s   confirms API key, model, and index
-make dev       # stays running: API on :8000, UI on :5173
+make check
+make dev
 ```
+
+- `make check` takes about 10 seconds and confirms the API key, model, and index.
+- `make dev` stays running: API on port 8000, UI on port 5173.
+
+> **Why there are no `#` comments inside these blocks.** In an interactive zsh
+> session `#` does not start a comment unless you first run
+> `setopt interactive_comments`, so `make check     # ~10s` makes zsh try to expand
+> `~10s` as a username and fail with `no such user or named directory: 10s`.
+> Copy the commands exactly as written and nothing breaks. If you prefer comments
+> inline, run `setopt interactive_comments` once in that terminal first.
 
 Open **http://localhost:5173** in the browser.
 
@@ -64,21 +73,24 @@ API plan changed. If `Vector store` says `not built`, run `make ingest`.
 
 `make dev` with cached answers needs no network at all:
 
-```bash
+```zsh
 cp .env .env.live.backup
 sed -i '' 's/^LLM_MODE=.*/LLM_MODE=cache/' .env
-grep '^LLM_MODE=' .env     # should print exactly: LLM_MODE=cache
+grep '^LLM_MODE=' .env
 make dev
 ```
 
-The 12 cached answers cover the five demo scenarios below. Retrieval, guardrails and
-citations are all live; only the generated text is replayed.
+The `grep` should print exactly `LLM_MODE=cache`. If it prints `LLM_MODE=live`, the
+`sed` did not match and you are still calling the network.
+
+Fourteen cached answers cover the five demo scenarios below. Retrieval, guardrails
+and citations are all live; only the generated text is replayed.
 
 To restore live mode afterwards:
 
-```bash
+```zsh
 cp .env.live.backup .env
-grep '^LLM_MODE=' .env     # should print exactly: LLM_MODE=live
+grep '^LLM_MODE=' .env
 ```
 
 Say so if you use this. It is an honest fallback, not a trick — the cached answers
@@ -224,22 +236,49 @@ accuracy is the human review, which is separate."*
 
 ## Before you walk in
 
-```bash
-make check                         # key, model, index all green
-make smoke                         # 15 end-to-end checks (API must be running)
-make backup                        # snapshot the knowledge base
+Open two terminals (both in `~/Documents/aisem5`, both with the `export PATH` line):
+
+**Terminal 1** — start the app and leave it running:
+
+```zsh
+make dev
 ```
 
-`make smoke` needs the API running in another terminal, so start `make dev` first.
+**Terminal 2** — the checks:
+
+```zsh
+make check
+make smoke
+make backup
+```
+
+- `make check` — key, model, and index all green.
+- `make smoke` — 18 end-to-end checks. It needs the API running, which is why
+  Terminal 1 stays up.
+- `make backup` — snapshots the knowledge base to `backups/`.
 
 ## After the demo
 
-```bash
-Ctrl+C                  # stops both services
-lsof -ti:8000 -ti:5173  # should print nothing
+Stop the app with `Ctrl+C` in Terminal 1. Then confirm nothing is left holding a port:
+
+```zsh
+lsof -ti:8000 -ti:5173
 ```
 
-Leave nothing running. If you used Option B, restore `LLM_MODE=live` in `.env`.
+That should print nothing. If it prints PIDs, stop them:
+
+```zsh
+lsof -ti:8000 -ti:5173 | xargs kill
+```
+
+If you used Option B, restore live mode:
+
+```zsh
+cp .env.live.backup .env
+grep '^LLM_MODE=' .env
+```
+
+That `grep` should print `LLM_MODE=live`.
 
 ---
 

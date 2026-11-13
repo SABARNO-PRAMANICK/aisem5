@@ -1,0 +1,29 @@
+{
+  "question": "How do I actually ask for that?",
+  "text": "**Direct answer:** In practice you ask in one of two ways — through the service's own account/privacy settings, or by making a formal request to the company, which must be answered within ninety days under the DPDP Rules [1][3]. There's no single prescribed form in the evidence here, so start with settings and escalate to a written request if that doesn't cover what you want.\n\n**Explanation**\n\nThe DPDP framework gives individuals the ability to ask to access their personal data, seek corrections and updates, and request removal of data in certain situations — and to choose someone else to exercise those rights on their behalf [3][4]. Crucially, the Rules put a clock on it: Data Fiduciaries (the organisations holding your data) must respond to such requests within ninety days [3]. That deadline is what turns \"asking\" into something you can hold a company to.\n\nTwo practical realities shape how you should ask:\n\n- **Settings vs. a formal request are different routes.** Many services let you delete an account, download your data, and manage marketing preferences from account settings [1] — but deleting an account is not always the same as deleting all data, because companies may retain records for legal, tax, fraud-prevention or dispute reasons and backups may persist for a period [1]. If what you want is *all* data gone, a settings-based account deletion may not achieve it.\n- **Consent is a separate lever.** You have the right to give or refuse consent, and to withdraw consent at any time [3]. Withdrawing consent stops future processing based on it; it isn't identical to erasure, but it's often the faster, self-service option.\n\n**Recommended steps**\n\n1. **Check account settings first.** Look for options to delete your account, download a copy of your data, and manage marketing preferences — many services provide these directly there [1].\n2. **Read the privacy notice before you ask.** Check what it says about retention and sharing, whether you can delete the data, and what the default settings are — if the answers are vague, restrict what you give the service [2]. This tells you what a realistic request outcome looks like.\n3. **Make a written request to the company.** State clearly that you are exercising your right to request removal/erasure of your personal data (and access or correction, if relevant), identify the account or data concerned, and keep a dated copy. The Rules confirm individuals may make such requests, including through a nominated representative [3].\n4. **Track the ninety-day window.** The company must respond within ninety days [3]. Note the date you sent it.\n5. **If the response is unsatisfactory, escalate.** You have a right to grievance redressal and a route to complain to the Data Protection Board of India; citizens can file complaints online and track cases through a dedicated portal and mobile app, with appeals heard by the Appellate Tribunal (TDSAT) [3][4].\n\n**Limitations**\n\n- The evidence does not specify a required format, channel, template, identity-verification method, or any fee for a deletion request, so any drafting guidance above is general good practice, not a legal requirement drawn from these sources. For anything sensitive, never send passwords, OTPs or recovery codes as \"proof of identity\" — legitimate companies don't need them.\n- The ninety-day response period comes from the DPDP Rules, 2025 explainer [3]; what companies have operationally built may lag, and other countries have their own request mechanisms and timelines [1][2].\n- Rights under the Act are \"subject to conditions and exceptions\" [4], and the evidence retrieved doesn't set out the full list of exemptions — so a company may lawfully refuse part of a request.\n- This is general educational information about India's framework, not legal advice. If a request is refused and it matters materially to you, consult a qualified lawyer in your jurisdiction.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 1575,
+    "prompt_tokens": 2767,
+    "total_tokens": 4342,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 767,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2048,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "question": "What does section 33 of the DPDP Act say?",
+  "text": "**Direct answer:** Section 33 of the DPDP Act, 2023 is the penalty provision. It lets the Data Protection Board of India impose a monetary penalty, as specified in the Schedule to the Act, on a person it finds — after an inquiry — has significantly breached the Act or its rules, but only after giving that person an opportunity to be heard [1].\n\n**Explanation**\n\nSection 33(1) sets out the trigger and the procedure: the Board must first conclude an inquiry, determine that the breach is *significant*, and give the person a chance to be heard before imposing a penalty [1]. So the penalty power is discretionary and procedurally conditioned — it is not automatic on any breach.\n\nSection 33(2) then lists the factors the Board must weigh when fixing the amount [1]:\n\n1. The nature, gravity and duration of the breach [1].\n2. The type and nature of the personal data affected [1].\n3. Whether the breach is repetitive [1].\n4. Whether the person gained from, or avoided a loss because of, the breach [1].\n5. Whether the person took mitigating action, and how timely and effective it was [1].\n6. Whether the penalty is proportionate and effective for securing compliance and deterring breaches [1].\n7. The likely impact of the penalty on that person [1].\n\n**Why it matters in practice**\n\nTwo points are practically useful for anyone handling personal data. First, factor (e) means documented, swift incident response is directly relevant to how hard you are hit — responding quickly and effectively is treated as a mitigating factor [1]. Second, factor (b) means the sensitivity of the data involved matters, so a breach of sensitive categories is treated more seriously than the same volume of low-sensitivity data [1]. The Rules that give the Act full effect were notified on 14 November 2025 [5], so this framework is now operational rather than merely prospective.\n\n**Limitations**\n\n- The retrieved evidence contains the text of Section 33 but **not** the Schedule, so I can't tell you the actual penalty amounts (the maximums per category of breach). You'd need the Schedule in the Act itself or the official MEITY copy [1].\n- This is general information, not legal advice. Whether a specific incident is a \"significant breach\" is a determination for the Board, and the outcome will turn on the facts against the seven factors above [1].",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 655,
+    "prompt_tokens": 2313,
+    "total_tokens": 2968,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 156,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

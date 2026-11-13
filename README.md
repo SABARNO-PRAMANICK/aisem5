@@ -145,7 +145,7 @@ Dropped citations   0
 Truncated answers   0
 Refused in-domain   0
 Retrieval p50/p95   138 ms / 203 ms
-Generation p50/p95  6.5 s / 10.2 s
+Generation p50/p95  7.3 s / 10.8 s
 ```
 
 `make eval` without `--live` computes the same retrieval, scope, abstention and
@@ -211,7 +211,7 @@ data/         sources.json · curated/ · raw/ · processed/ · manifests/
 ## Verification
 
 ```bash
-make test     # 68 unit tests
+make test     # 99 unit tests
 make lint     # ruff
 make smoke    # end-to-end against a running API
 make eval     # 100-question evaluation
@@ -233,6 +233,9 @@ make check    # provider, plan, model, index
   asks for credentials.
 
 ## Documentation
+
+**`docs/RUN-AND-DEMO.md`** — how to run the app and demonstrate it, with an offline
+fallback if the network fails. Start here.
 
 `docs/report-outline.md` maps the code to the sections of a project report.
 `docs/demo-script.md` is the five-scenario demonstration, and `docs/viva-prep.md`

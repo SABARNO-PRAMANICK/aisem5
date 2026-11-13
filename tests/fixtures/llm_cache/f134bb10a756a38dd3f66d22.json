@@ -1,0 +1,29 @@
+{
+  "question": "How do I block third-party cookies in Chrome?",
+  "text": "**Direct answer:** The retrieved evidence doesn't include the exact Chrome Settings menu path for blocking third-party cookies, so I can't give you step-by-step settings instructions without guessing. What it does confirm is that Chrome blocks third-party cookies by default when you browse in Incognito mode [1], and that blocking third-party cookies in browser settings is a recommended privacy step [2].\n\n**Why it matters:** Third-party cookies can let a server build a profile of your browsing history across multiple sites — the classic \"I searched for a product and now ads for it follow me everywhere\" experience [3]. That's why browser vendors have been moving to block third-party cookies by default, or at least planning to [3].\n\n**What the evidence does support:**\n\n1. **Use Incognito for sensitive browsing.** Open Chrome, select **More → New Incognito window**, or use the shortcut: **Ctrl + Shift + n** on Windows, Linux, Chrome OS or Googlebook, and **⌘ + Shift + n** on Mac [1]. In Incognito mode, third-party cookies are blocked by default [1].\n2. **If a site breaks in Incognito**, you can temporarily allow third-party cookies for that specific site [1].\n3. **For normal (non-Incognito) windows**, the evidence only says to block third-party cookies in your browser settings, or use a browser that blocks them by default — it doesn't spell out Chrome's menu path [2]. Check Chrome's current Help centre for the up-to-date location, since settings layouts change.\n4. **Pair it with other measures:** a content blocker that blocks known tracking scripts and pixels, turning off ad personalisation in your accounts, resetting advertising identifiers on mobile, and treating \"accept all\" as a choice rather than a default [2].\n\n**Limitations:**\n\n- Blocking cookies reduces one tracking channel but not all of them — fingerprinting, server-side tracking, logged-in identity and first-party analytics can still link your activity [4].\n- Clearing or blocking cookies does not delete data a company already stored on its servers [4].\n- Blocking cookies can break some third-party components, such as social media widgets, or features that rely on cookies to function [3][5].\n- Browser behaviour and site implementations change, so verify against current Chrome documentation [4].\n\nIf you tell me your Chrome version and device (Windows, Mac, Android, iOS), I can point you to what the evidence suggests is relevant — though for the precise settings path you'll want Chrome's own current Help page.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 746,
+    "prompt_tokens": 1729,
+    "total_tokens": 2475,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 218,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 1664,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

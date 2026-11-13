@@ -1,0 +1,29 @@
+{
+  "question": "Does the DPDP Act give me the right to delete my data?",
+  "text": "**Direct answer:** Yes — subject to the Act's conditions and exceptions, a Data Principal (the individual the data is about) can ask for erasure of their personal data, along with access and correction [5]. India's DPDP framework also gives individuals the right to know how their data is handled and the right to seek correction or removal when needed [4].\n\n**Why it matters, in plain language**\n\nErasure is one of a set of rights, not a standalone switch. It sits alongside access, correction, grievance redressal, and the ability to nominate someone to exercise your rights if you die or become incapacitated [5]. So the practical question is usually not \"do I have the right?\" but \"what will the company actually delete, and when?\"\n\nTwo limits are worth knowing up front:\n\n- **Deleting an account is not always the same as deleting all data.** Companies may retain records for legal, tax, fraud-prevention or dispute reasons, and backups may persist for a period [1].\n- **The rights are conditional.** Both the erasure right [5] and the broader set of requests you can make [1] are expressly \"subject to conditions and exceptions\" in the Act. The evidence here doesn't spell out each exception, so treat the right as real but not absolute.\n\n**Recommended steps**\n\n1. **Start in account settings.** Many services let you delete an account, download your data, and manage marketing preferences directly from there [1] — often faster than a formal request.\n2. **Read the privacy notice first.** Check what it says about retention and sharing, and whether deletion is offered, before you assume a request will cover everything [2].\n3. **Use the company's contact point.** Every Data Fiduciary must display clear contact information for personal-data queries — a designated officer or a Data Protection Officer [4].\n4. **If you're unhappy with the response, escalate.** The Act provides a right to grievance redressal and a route to complain to the Data Protection Board [5].\n\n**Limitations**\n\n- The DPDP Rules, 2025 give full effect to the Act and introduce an eighteen-month phased compliance period, so what companies have operationally rolled out may lag the legal position [4].\n- Children's data is treated separately: where a child's personal data is involved, verifiable consent from a parent or guardian is required unless the processing relates to essential services such as healthcare, education or real-time safety [3]. That affects how rights are exercised on a child's behalf.\n- This is general educational information about India's framework, not legal advice, and the evidence retrieved does not detail the full list of exemptions or how they apply to your specific situation. Other jurisdictions have their own rules [1][2]. If your request is being refused and the amounts at stake matter to you, consult a qualified lawyer in your jurisdiction.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "completion_tokens": 818,
+    "prompt_tokens": 2247,
+    "total_tokens": 3065,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 229,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": 0,
+      "image_tokens": 0,
+      "video_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2176,
+      "image_tokens": 0,
+      "text_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "video_tokens": 0
+    }
+  }
+}

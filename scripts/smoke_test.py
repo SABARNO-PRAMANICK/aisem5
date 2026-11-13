@@ -122,13 +122,36 @@ def check_followup(client: httpx.Client) -> None:
     if not session_id:
         record("follow-up handling", False, "no session id")
         return
+
     second = client.post(
         "/api/chat",
         json={"session_id": session_id, "message": "How do I actually ask for that?"},
         timeout=120,
     )
-    ok = second.status_code == 200 and bool(second.json().get("answer", "").strip())
-    record("follow-up handling", ok)
+    if second.status_code != 200:
+        record("follow-up handling", False, f"HTTP {second.status_code}")
+        return
+    body = second.json()
+
+    # A non-empty answer is not enough: an out-of-scope refusal is also non-empty.
+    # Regression check -- follow-ups used to answer with the scope redirect.
+    refused = body.get("meta", {}).get("in_scope") is False
+    record(
+        "follow-up answered with context",
+        not refused and bool(body.get("answer", "").strip()),
+        "refused as out-of-scope" if refused else "",
+    )
+
+    # And an off-topic message in the same session must still be refused.
+    third = client.post(
+        "/api/chat",
+        json={"session_id": session_id, "message": "write me a poem about the ocean"},
+        timeout=60,
+    ).json()
+    record(
+        "off-topic still refused mid-session",
+        third.get("meta", {}).get("in_scope") is False,
+    )
     client.delete(f"/api/session/{session_id}")
 
 

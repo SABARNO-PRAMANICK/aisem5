@@ -33,13 +33,13 @@ Retrieval hit@5     90/90  (100.0%)
 Dropped citations   0
 Truncated answers   0
 Refused in-domain   0
-Retrieval p50/p95   138 ms / 203 ms
-Generation p50/p95  6.5 s / 10.2 s   (max 11.6 s)
-Answer length p50   2,593 chars
+Retrieval p50/p95   ~140 ms / ~200 ms
+Generation p50/p95  7.3 s / 10.8 s
 ```
 
-Every category at 100%. These figures are after the fixes in items 7–9 below;
-earlier runs reported one dropped citation and one wrongly-refused question.
+Every category at 100%. These figures are after the fixes in items 7–13 below;
+earlier runs reported dropped citations, wrongly-refused questions, and truncated
+answers.
 
 ### Automatic-only pass (generation stubbed)
 
@@ -207,6 +207,27 @@ settings at all. The label was wrong, not the retrieval.
 **Root cause lesson:** a test fixture is an assertion about the world and must be
 verified against content. Labelling by title is how a suite starts rewarding the
 wrong behaviour.
+
+### 13. Follow-up questions were refused as out of scope
+
+**Symptom:** found while rehearsing the demo. Asking "Does the DPDP Act give me the
+right to delete my data?" and then "How do I actually ask for that?" produced the
+out-of-scope redirect on the second turn.
+
+**Cause:** scope is decided from the message's own vocabulary, and the follow-up
+contains no privacy terms at all — no "data", no "DPDP". Judged in isolation it looks
+off-topic. The smoke test only asserted the answer was *non-empty*, and a refusal is
+non-empty, so the check passed.
+
+**Fix:** detect a genuine anaphoric follow-up (short, and referring back: "that",
+"it", "what about", "and on"), then expand the retrieval query with the previous turn
+and treat the conversation as establishing scope. A new-task veto prevents the
+opposite error — "write me a poem about this" contains an anaphor but is not a
+follow-up. Two regression tests assert both directions, plus an end-to-end check that
+an off-topic message is still refused mid-session.
+
+**Root cause lesson:** a smoke test that accepts any non-empty response cannot tell an
+answer from a refusal. Assert on the property you care about, not on presence.
 
 ## Recommended triage after any live run
 

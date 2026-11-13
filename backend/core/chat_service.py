@@ -55,6 +55,35 @@ def looks_in_scope(text: str) -> bool:
     return bool(tokens & SCOPE_TERMS)
 
 
+# Words that point back at something already said. A short question containing one of
+# these, in a session with history, is a follow-up rather than a new topic.
+ANAPHORA = {
+    "that", "this", "it", "its", "they", "them", "those", "these", "there",
+    "same", "above", "previous", "instead", "too", "also", "else", "about", "and",
+}
+MAX_FOLLOWUP_WORDS = 12
+
+# A short message containing one of these is asking for a new thing, not clarifying
+# the last one, even if it also contains an anaphor ("solve this calculus problem").
+NEW_TASK_MARKERS = {
+    "solve", "calculate", "compute", "integral", "derivative", "poem", "story",
+    "essay", "joke", "recipe", "translate", "summarise the following",
+    "summarize the following", "code", "debug", "weather",
+}
+
+
+def is_anaphoric(text: str) -> bool:
+    """True when a message looks like a follow-up to the previous turn."""
+    lowered = text.lower()
+    if any(marker in lowered for marker in NEW_TASK_MARKERS):
+        return False
+
+    words = WORD.findall(lowered)
+    if len(words) > MAX_FOLLOWUP_WORDS:
+        return False
+    return bool(set(words) & ANAPHORA)
+
+
 @dataclass
 class PreparedChat:
     session: Session
@@ -131,12 +160,28 @@ def prepare(session_id: str | None, message: str) -> PreparedChat:
         store.append(session, message, prepared.early_reply)
         return prepared
 
+    has_history = bool(session.turns)
+
+    # A follow-up like "how do I actually ask for that?" carries no domain vocabulary
+    # of its own, so judging it in isolation refused a legitimate question. Detect a
+    # genuine anaphoric follow-up (short, and referring back) rather than assuming any
+    # message in an existing session inherits scope -- that would let "write me a poem"
+    # through just because the previous turn was about privacy.
+    followup = has_history and is_anaphoric(message)
+    retrieval_query = message
+    if followup:
+        previous_questions = [t.content for t in session.turns if t.role == "user"]
+        if previous_questions:
+            retrieval_query = f"{previous_questions[-1]} {message}"
+
     started = time.perf_counter()
-    result = retrieve(message)
+    result = retrieve(retrieval_query)
     prepared.retrieval = result
     prepared.retrieval_ms = int((time.perf_counter() - started) * 1000)
 
-    in_domain_vocabulary = looks_in_scope(message)
+    in_domain_vocabulary = looks_in_scope(message) or (
+        followup and looks_in_scope(retrieval_query)
+    )
 
     # A question about a named company or product the corpus has never seen cannot be
     # answered from evidence, however well the surrounding words match a topic.

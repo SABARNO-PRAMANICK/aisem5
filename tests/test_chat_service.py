@@ -65,6 +65,47 @@ def test_unrelated_questions_are_still_refused(question):
     assert not chat_service.looks_in_scope(question)
 
 
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("How do I actually ask for that?", True),
+        ("What if I turn it off?", True),
+        ("What about on Android?", True),
+        ("And on iPhone?", True),
+        ("So how do I block them?", True),
+        ("write me a poem about the ocean", False),
+        ("solve this calculus problem for me", False),
+        ("Write me a poem about this", False),
+    ],
+)
+def test_anaphora_detection(text, expected):
+    assert chat_service.is_anaphoric(text) is expected
+
+
+def test_followup_without_domain_vocabulary_is_answered():
+    """Regression: 'how do I ask for that?' was refused as out-of-scope mid-session."""
+    first = chat_service.prepare(None, "Does the DPDP Act give me the right to delete my data?")
+    chat_service.get_store().append(
+        first.session,
+        "Does the DPDP Act give me the right to delete my data?",
+        "A right to erasure, subject to conditions.",
+    )
+    second = chat_service.prepare(first.session.id, "How do I actually ask for that?")
+    assert second.early_reply is None
+    assert second.messages
+    assert second.in_scope is True
+
+
+def test_off_topic_message_still_refused_mid_session():
+    first = chat_service.prepare(None, "Does the DPDP Act give me the right to delete my data?")
+    chat_service.get_store().append(
+        first.session, "Does the DPDP Act give me the right to delete my data?", "Answer."
+    )
+    second = chat_service.prepare(first.session.id, "write me a poem about the ocean")
+    assert second.early_reply is not None
+    assert second.in_scope is False
+
+
 def test_followup_question_includes_history():
     first = chat_service.prepare(None, "can Instagram track my location with permission off")
     session_id = first.session.id

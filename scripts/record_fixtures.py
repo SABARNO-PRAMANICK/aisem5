@@ -23,21 +23,38 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from backend.config import get_settings
 from backend.core import llm
 from backend.core.chat_service import prepare
+from backend.core.sessions import Turn
 
-DEMO_QUESTIONS: list[str] = [
-    "Can Instagram track my location if I turn off location permission?",
-    "How do I turn on multi-factor authentication and what kind should I use?",
-    "What should I do if I accidentally shared an OTP with someone?",
-    "What is the DPDP Act, 2023 and what rights does it give me?",
-    "Are cookies the only way websites track me?",
-    "Does private browsing make me anonymous?",
-    "How do I disable microphone access for an app on Android?",
-    "What are the warning signs of a SIM swap?",
-    "What should I do if I clicked a phishing link and entered my password?",
-    "Can an app see my contacts if I deny the contacts permission?",
-    "What does the DPDP Act say about children's data?",
-    "How do I ask a company to delete my personal data?",
+# Must match the five scenarios in docs/RUN-AND-DEMO.md. Each entry is one session:
+# a list of turns. Most scenarios click "Clear" between them, so they are single-turn
+# and must be recorded in a fresh session or the cache key will not match at demo time
+# (the key covers the full prompt, including history).
+DEMO_SESSIONS: list[list[str]] = [
+    # Scenario 1 — normal question with sources
+    ["Can Instagram track my location if I turn off location permission?"],
+    # Scenario 2 — exact-term retrieval (the demo's strongest moment)
+    ["What does section 33 of the DPDP Act say?"],
+    # Scenario 3 — follow-up pair, recorded together because the second turn needs
+    # the first turn's context
+    [
+        "Does the DPDP Act give me the right to delete my data?",
+        "How do I actually ask for that?",
+    ],
+    # Extra single-turn questions from the suggested list
+    ["How do I turn on multi-factor authentication and what kind should I use?"],
+    ["What should I do if I accidentally shared an OTP with someone?"],
+    ["How do I block third-party cookies in Chrome?"],
+    ["Does private browsing make me anonymous?"],
+    ["How do I disable microphone access for an app on Android?"],
+    ["What are the warning signs of a SIM swap?"],
+    ["What should I do if I clicked a phishing link and entered my password?"],
+    ["Can an app see my contacts if I deny the contacts permission?"],
+    ["What does the DPDP Act say about children's data?"],
+    ["How do I ask a company to delete my personal data?"],
 ]
+
+# Flattened, used only for --only selection and the printed count.
+DEMO_QUESTIONS: list[str] = [q for session in DEMO_SESSIONS for q in session]
 
 
 async def main() -> int:
@@ -54,54 +71,83 @@ async def main() -> int:
         print("No API key configured. Set COMMAND_CODE_API_KEY in .env first.")
         return 1
 
-    questions = DEMO_QUESTIONS
+    sessions_to_record = DEMO_SESSIONS
     if args.only:
-        selected = []
+        wanted: list[str] = []
         for item in args.only:
             if item.isdigit() and 1 <= int(item) <= len(DEMO_QUESTIONS):
-                selected.append(DEMO_QUESTIONS[int(item) - 1])
+                wanted.append(DEMO_QUESTIONS[int(item) - 1])
             elif item in DEMO_QUESTIONS:
-                selected.append(item)
+                wanted.append(item)
             else:
                 print(f"  ! no such question: {item}")
-        questions = selected
+        sessions_to_record = [
+            session for session in DEMO_SESSIONS if any(q in wanted for q in session)
+        ]
 
     settings.cache_path.mkdir(parents=True, exist_ok=True)
     index_path = settings.cache_path / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
 
-    print(f"\nRecording {len(questions)} answer(s) into {settings.cache_path}\n")
+    total = sum(len(session) for session in sessions_to_record)
+    print(f"\nRecording {total} answer(s) in {len(sessions_to_record)} session(s)\n")
     recorded = 0
+    number = 0
 
-    for number, question in enumerate(questions, start=1):
-        prepared = prepare(None, question)
-        if prepared.early_reply is not None:
-            print(f"{number:2d}. skipped (handled without the model: {question[:56]})")
-            continue
+    for session_questions in sessions_to_record:
+        # Each demo scenario starts from a cleared conversation, so each is recorded
+        # in its own session. The cache key covers the whole prompt including history,
+        # so recording a single-turn question mid-conversation would never match at
+        # demo time.
+        session_id: str | None = None
 
-        key = llm.cache_key(prepared.messages)
-        target = settings.cache_path / f"{key}.json"
-        if target.exists() and not args.force:
-            print(f"{number:2d}. exists   {question[:66]}")
-            continue
+        for question in session_questions:
+            number += 1
+            prepared = prepare(session_id, question)
+            session_id = prepared.session.id
 
-        try:
-            result = await llm.complete(prepared.messages)
-        except llm.ProviderError as exc:
-            print(f"{number:2d}. FAILED   {question[:56]} — {exc}")
-            continue
+            if prepared.early_reply is not None:
+                print(f"{number:2d}. skipped (handled without the model: {question[:52]})")
+                prepared.session.turns.append(Turn("user", question))
+                prepared.session.turns.append(Turn("assistant", prepared.early_reply))
+                continue
 
-        target.write_text(
-            json.dumps(
-                {"question": question, "text": result.text, "model": result.model, "usage": result.usage},
-                indent=2,
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
-        )
-        index[key] = {"question": question}
-        recorded += 1
-        print(f"{number:2d}. recorded {question[:66]}  ({len(result.text.split())} words)")
+            key = llm.cache_key(prepared.messages)
+            target = settings.cache_path / f"{key}.json"
+
+            if target.exists() and not args.force:
+                print(f"{number:2d}. exists   {question[:60]}")
+                text = json.loads(target.read_text(encoding="utf-8")).get("text", "")
+                prepared.session.turns.append(Turn("user", question))
+                prepared.session.turns.append(Turn("assistant", text))
+                continue
+
+            try:
+                result = await llm.complete(prepared.messages)
+            except llm.ProviderError as exc:
+                print(f"{number:2d}. FAILED   {question[:52]} — {exc}")
+                continue
+
+            target.write_text(
+                json.dumps(
+                    {
+                        "question": question,
+                        "text": result.text,
+                        "model": result.model,
+                        "usage": result.usage,
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            index[key] = {"question": question}
+            recorded += 1
+            print(f"{number:2d}. recorded {question[:60]}  ({len(result.text.split())} words)")
+
+            # Append the exchange so a following turn is treated as a follow-up.
+            prepared.session.turns.append(Turn("user", question))
+            prepared.session.turns.append(Turn("assistant", result.text))
 
     index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\n{recorded} new answer(s); {len(index)} total in the index.\n")
